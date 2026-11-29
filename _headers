@@ -20,5 +20,9 @@
 /sw.js
   Cache-Control: no-cache
 
+# Self-hosted fonts never change in place: a changed font gets a new file name
+/fonts/files/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /manifest.webmanifest
   Content-Type: application/manifest+json

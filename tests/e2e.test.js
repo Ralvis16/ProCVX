@@ -112,7 +112,7 @@ test('first visit shows the sample CV and the completeness meter', async t => {
     assert.equal(await page.locator('#cv-contact-link-container').isHidden(), true);
     assert.match(await page.locator('#completeness-text').innerText(), /100 %/);
     assert.equal(await page.locator('#completeness-bar').getAttribute('aria-valuenow'), '100');
-    assert.equal(await page.title(), 'ProCVX // Creador de Currículum Profesional');
+    assert.equal(await page.title(), 'Creador de currículum gratis sin registro | ProCVX');
 });
 
 test('typing updates the preview instantly and saves after a pause (debounced)', async t => {
@@ -178,7 +178,7 @@ test('language switch translates the UI and the untouched sample', async t => {
     assert.equal(await page.evaluate(() => document.documentElement.lang), 'en');
     assert.equal(await page.inputValue('#input-title-education'), 'Education');
     assert.match(await page.locator('#preview-experience').innerText(), /Senior Project Manager/);
-    assert.equal(await page.title(), 'ProCVX // Professional Resume Builder');
+    assert.equal(await page.title(), 'Free resume builder, no sign-up | ProCVX');
     assert.equal(await page.locator('[data-i18n="sec_education"]').innerText(), 'Education');
 });
 

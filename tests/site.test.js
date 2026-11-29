@@ -138,3 +138,14 @@ test('Cloudflare Web Analytics beacon is on every page and allowed by the CSP', 
     assert.match(csp, /script-src [^;]*https:\/\/static\.cloudflareinsights\.com/);
     assert.match(csp, /connect-src [^;]*https:\/\/cloudflareinsights\.com/);
 });
+
+test('home page: one h1, valid WebApplication data and long cache for fonts', () => {
+    const html = read('index.html');
+    assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, 'exactly one h1');
+    const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    assert.ok(ld, 'JSON-LD block');
+    const data = JSON.parse(ld[1]);
+    assert.equal(data['@type'], 'WebApplication');
+    assert.equal(data.url, SITE);
+    assert.match(read('_headers'), /^\/fonts\/files\/\*\n\s+Cache-Control: public, max-age=31536000, immutable$/m);
+});

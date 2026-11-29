@@ -175,7 +175,7 @@ body {
     line-height: 1;
 }
 
-.logo-text h1 span {
+.logo-text h1 span:not(.visually-hidden) {
     background: linear-gradient(to right, var(--cv-accent), #60a5fa);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -767,7 +767,7 @@ body {
     padding-right: 1.5rem;
 }
 
-.cv-header-left h1 {
+.cv-header-left .cv-name {
     font-family: var(--font-heading);
     font-size: 2.2rem;
     font-weight: 800;
@@ -1277,7 +1277,7 @@ body.template-classic .cv-section-title {
     font-family: serif;
     color: var(--cv-text-dark);
 }
-body.template-classic .cv-header-left h1 {
+body.template-classic .cv-header-left .cv-name {
     font-family: serif;
 }
 body.template-classic .cv-main-col {
