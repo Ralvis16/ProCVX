@@ -32,9 +32,9 @@
     
     <!-- Idioma Dinámico: Definido en Javascript -->
     <!-- Fuentes y librerías alojadas en el propio sitio. Única petición externa: Cloudflare Web Analytics (sin cookies), al final del body -->
-    <link rel="stylesheet" href="fonts/fonts.css?v=35">
+    <link rel="stylesheet" href="fonts/fonts.css?v=36">
 
-    <link rel="stylesheet" href="style.css?v=35">
+    <link rel="stylesheet" href="style.css?v=36">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -487,10 +487,10 @@
                 <!-- Footer / Copyright -->
                 <footer class="app-footer no-print">
                     <div class="footer-content">
-                        <p>&copy; 2026 Raniell Alvis | ProCVX</p>
+                        <p>&copy; 2026 Raniell Alvis · ProCVX</p>
                         <div class="legal-links">
-                            <button type="button" class="link-button" data-open-modal="modal-aviso-legal" data-i18n="footer_legal">Aviso Legal</button> | 
-                            <button type="button" class="link-button" data-open-modal="modal-privacidad" data-i18n="footer_privacy">Política de Privacidad</button> | 
+                            <button type="button" class="link-button" data-open-modal="modal-aviso-legal" data-i18n="footer_legal">Aviso Legal</button>
+                            <button type="button" class="link-button" data-open-modal="modal-privacidad" data-i18n="footer_privacy">Política de Privacidad</button>
                             <button type="button" class="link-button" data-open-modal="modal-storage" data-i18n="footer_storage">Almacenamiento Local</button>
                         </div>
                         <div class="footer-extra">
@@ -505,6 +505,12 @@
 
             <!-- Right Side: Live A4 PDF Preview -->
             <section class="preview-panel">
+                <!-- Phones and tablets: the sheet is scaled to fit; this shows it at its real size -->
+                <div class="preview-tools">
+                    <button type="button" id="btn-preview-zoom" class="btn btn-secondary" aria-pressed="false">
+                        <i data-lucide="zoom-in" class="icon-zoom-in"></i><i data-lucide="zoom-out" class="icon-zoom-out"></i> <span data-i18n="btn_zoom_actual">Ver a tamaño real</span>
+                    </button>
+                </div>
                 <div class="preview-scroller">
                     <!-- The Simulated Sheet (A4 Paper Aspect Ratio) -->
                     <!-- Frame sized to the scaled sheet on narrow screens (see fitPreview in script.js) -->
@@ -707,18 +713,18 @@
     <div class="toast-region no-print" id="toast-region" role="status" aria-live="polite"></div>
 
     <!-- Scripts: defer = the page is painted first, scripts run in order once the HTML is parsed -->
-    <script defer src="vendor/icons.js?v=35"></script>
+    <script defer src="vendor/icons.js?v=36"></script>
     <script defer src="vendor/Sortable.min.js"></script>
-    <script defer src="config.js?v=35"></script>
-    <script defer src="storage.js?v=35"></script>
-    <script defer src="utils.js?v=35"></script>
-    <script defer src="ui.js?v=35"></script>
-    <script defer src="i18n.js?v=35"></script>
-    <script defer src="sample-data.js?v=35"></script>
-    <script defer src="forms.js?v=35"></script>
-    <script defer src="render.js?v=35"></script>
-    <script defer src="sections.js?v=35"></script>
-    <script defer src="script.js?v=35"></script>
+    <script defer src="config.js?v=36"></script>
+    <script defer src="storage.js?v=36"></script>
+    <script defer src="utils.js?v=36"></script>
+    <script defer src="ui.js?v=36"></script>
+    <script defer src="i18n.js?v=36"></script>
+    <script defer src="sample-data.js?v=36"></script>
+    <script defer src="forms.js?v=36"></script>
+    <script defer src="render.js?v=36"></script>
+    <script defer src="sections.js?v=36"></script>
+    <script defer src="script.js?v=36"></script>
     <!-- Cloudflare Web Analytics (cookieless). Its host is allowed in the CSP of _headers -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2322de99ae1841678ec6ea683b10c55a"}'></script>
     

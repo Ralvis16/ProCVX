@@ -775,8 +775,13 @@ document.addEventListener('DOMContentLoaded', () => {
     // Shrinks the A4 sheet with transform: scale() (never enlarges it). The frame takes the
     // scaled size so there is no empty space or horizontal scroll. transform behaves the same
     // in every browser; CSS zoom made Safari/iOS enlarge some text blocks.
+    let previewActualSize = false;
     function fitPreview() {
         if (!previewPanel || !previewSheet || !sheetFrame) return;
+        if (previewActualSize) {
+            resetPreviewScale();
+            return;
+        }
         const style = getComputedStyle(previewPanel);
         const available = previewPanel.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
         const width = previewSheet.offsetWidth;   // layout size, not affected by transform
@@ -801,6 +806,22 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     window.addEventListener('afterprint', fitPreview);
     window.addEventListener('beforeprint', () => { if (previewSheet && sheetFrame) resetPreviewScale(); });
+
+    // "Ver a tamaño real": the sheet at 100 %, scrolled sideways, so small text can be checked
+    const btnPreviewZoom = $('btn-preview-zoom');
+    function setPreviewActualSize(actual) {
+        previewActualSize = actual;
+        previewPanel?.classList.toggle('is-actual-size', actual);
+        btnPreviewZoom?.setAttribute('aria-pressed', String(actual));
+        const label = btnPreviewZoom?.querySelector('span');
+        if (label) {
+            const key = actual ? 'btn_zoom_fit' : 'btn_zoom_actual';
+            label.setAttribute('data-i18n', key);
+            label.textContent = tr(key);
+        }
+        fitPreview();
+    }
+    btnPreviewZoom?.addEventListener('click', () => setPreviewActualSize(!previewActualSize));
 
     const viewButtons = Array.from(document.querySelectorAll('.mobile-view-btn'));
     function setMobileView(view) {

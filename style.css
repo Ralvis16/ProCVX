@@ -2437,6 +2437,62 @@ button.toast-action:focus-visible {
     .accordion-title > span { white-space: normal; }
 }
 
+/* Footer legal links: spaced, no pipe characters */
+.legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1rem;
+}
+
+/* Preview tools only matter where the sheet is scaled down */
+.preview-tools { display: none; }
+#btn-preview-zoom .icon-zoom-out,
+#btn-preview-zoom[aria-pressed="true"] .icon-zoom-in { display: none; }
+#btn-preview-zoom[aria-pressed="true"] .icon-zoom-out { display: inline; }
+
+@media screen and (max-width: 1024px) {
+    .preview-panel { flex-direction: column; align-items: center; gap: 1rem; }
+    .preview-tools { display: flex; justify-content: center; width: 100%; }
+    .preview-panel.is-actual-size { align-items: stretch; }
+    .preview-panel.is-actual-size .preview-scroller {
+        overflow-x: auto !important;
+        justify-content: flex-start;
+        padding-bottom: 0.5rem;
+    }
+
+    /* Footer: readable links with full-height tap rows */
+    .app-footer { font-size: 0.875rem; }
+    .legal-links, .footer-extra {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0 0.5rem;
+    }
+    .app-footer .link-button,
+    .app-footer .footer-extra a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 0.4rem;
+    }
+}
+
+/* Phones: 44 px touch targets, and no drag handle (the arrows reorder) */
+@media screen and (max-width: 640px) {
+    .section-controls .drag-handle { display: none; }
+    .btn-section-up,
+    .btn-section-down,
+    .btn-item-control {
+        min-width: 44px;
+        min-height: 44px;
+    }
+    .accordion-item:has(> .accordion-tools) .accordion-title { margin-right: 96px; }
+    .section-toggle { width: 24px; height: 24px; }
+    .accordion-toggle { top: calc(var(--station-y) - 12px); }
+    .accordion-item:has(> .accordion-toggle) .accordion-trigger { padding-left: calc(24px + 0.75rem); }
+}
+
 @media screen and (prefers-reduced-motion: reduce) {
     .accordion-item::after,
     .modal-box,
