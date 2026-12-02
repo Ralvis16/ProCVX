@@ -1201,8 +1201,17 @@ body {
 
 .modal-footer {
     display: flex;
+    flex-wrap: wrap;
     justify-content: flex-end;
     gap: 0.75rem;
+}
+
+/* Narrow screens: wrapped buttons fill their row instead of leaving one stranded */
+@media (max-width: 480px) {
+    .modal-footer .btn {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
 }
 
 .btn-primary.danger {
@@ -1694,6 +1703,29 @@ body.template-classic .cv-main-col {
     color: #93c5fd;
     font-weight: 700;
     margin-left: 0.25rem;
+}
+
+/* "Undo" inside a toast: a real button with a comfortable hit area */
+button.toast-action {
+    font: inherit;
+    font-weight: 700;
+    background: none;
+    border: 0;
+    border-radius: 6px;
+    padding: 0.35rem 0.5rem;
+    margin: -0.35rem -0.25rem -0.35rem 0.25rem;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+button.toast-action:hover {
+    color: #bfdbfe;
+}
+
+button.toast-action:focus-visible {
+    outline: 2px solid #93c5fd;
+    outline-offset: 2px;
 }
 
 

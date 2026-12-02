@@ -131,7 +131,9 @@ document.addEventListener('DOMContentLoaded', () => {
         onItemsAdded: () => {
             createIcons();
             updateLanguage(getCurrentLanguage());
-        }
+        },
+        beforeItemRemove: () => takeSnapshot(),
+        afterItemRemove: snapshot => offerUndo(snapshot, tr('toast_item_removed'))
     });
 
     const renderer = window.ProCVXRender.create({ getTranslations: () => getTranslations() });
@@ -152,7 +154,27 @@ document.addEventListener('DOMContentLoaded', () => {
     function updatePreview() {
         renderer.render(collectState());
         forms.updateControlsState();
+        labelControls();
         scheduleSave();
+    }
+
+    // Screen readers: every row has the same buttons, so each label names its section or item
+    // ("Eliminar: Gestor de Proyectos" instead of ten identical "Eliminar")
+    function labelControls() {
+        const t = getTranslations();
+        const label = (key, name) => `${t[key]}: ${name}`;
+        document.querySelectorAll('.editor-accordion .accordion-item').forEach(section => {
+            const sectionName = section.querySelector('.accordion-title')?.textContent.trim() || '';
+            section.querySelector('.section-toggle')?.setAttribute('aria-label', label('tt_toggle_section', sectionName));
+            section.querySelector('.btn-section-up')?.setAttribute('aria-label', label('tt_move_up', sectionName));
+            section.querySelector('.btn-section-down')?.setAttribute('aria-label', label('tt_move_down', sectionName));
+            section.querySelectorAll('.dynamic-item').forEach((item, index) => {
+                const name = item.querySelector('input[type="text"]')?.value.trim() || `${sectionName} ${index + 1}`;
+                item.querySelector('.btn-remove-item')?.setAttribute('aria-label', label('tt_remove_item', name));
+                item.querySelector('.btn-move-up')?.setAttribute('aria-label', label('tt_up', name));
+                item.querySelector('.btn-move-down')?.setAttribute('aria-label', label('tt_down', name));
+            });
+        });
     }
 
     // Static fields, including every section title input
@@ -472,6 +494,32 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // ----------------------------------------------------
+    // Undo: actions that replace or delete the user's work keep a copy of the CV just before,
+    // and offer "Undo" in a toast for a few seconds.
+    // ----------------------------------------------------
+    const UNDO_TOAST_MS = 8000;
+
+    function takeSnapshot() {
+        return { state: collectState(), order: sections.getOrder() };
+    }
+
+    function restoreSnapshot(snapshot) {
+        sections.applyOrder(snapshot.order);
+        applyState(snapshot.state);
+        saveNow();
+    }
+
+    function offerUndo(snapshot, message, type = 'info') {
+        toast(message, type, UNDO_TOAST_MS, {
+            label: tr('btn_undo'),
+            onClick: () => {
+                restoreSnapshot(snapshot);
+                toast(tr('toast_restored'), 'success');
+            }
+        });
+    }
+
     // Typing triggers many updates: save at most once per pause in typing
     const scheduleSave = debounce(saveNow, SAVE_DELAY_MS);
     window.addEventListener('pagehide', () => scheduleSave.flush());
@@ -501,8 +549,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     btnSampleData.addEventListener('click', () => {
+        if (isShowingSample()) {
+            loadSample();
+            toast(tr('toast_sample_loaded'), 'success');
+            return;
+        }
+        // The user's own CV is about to be replaced: keep it for "Undo"
+        const before = takeSnapshot();
         loadSample();
-        toast(tr('toast_sample_loaded'), 'success');
+        offerUndo(before, tr('toast_sample_replaced'));
     });
 
     // ----------------------------------------------------
@@ -555,12 +610,15 @@ document.addEventListener('DOMContentLoaded', () => {
     btnClearData.addEventListener('click', () => openModal('confirm-modal'));
     $('modal-btn-cancel').addEventListener('click', () => closeModal('confirm-modal'));
     $('modal-btn-confirm').addEventListener('click', () => {
+        const before = takeSnapshot();
         resetSectionOrderToDefault();
         applyState({});
         saveNow();
         closeModal('confirm-modal');
-        toast(tr('toast_cleared'), 'info');
+        offerUndo(before, tr('toast_cleared'));
     });
+    // Download a copy of the CV without leaving the dialog
+    $('modal-btn-backup')?.addEventListener('click', () => btnExportJson?.click());
 
     // ----------------------------------------------------
     // Import / Export JSON
@@ -602,9 +660,10 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!isCv) {
                 toast(tr('alert_import_error'), 'error');
             } else {
+                const before = takeSnapshot();
                 applyState(importedState);
                 saveNow();
-                toast(tr('alert_import_ok'), 'success');
+                offerUndo(before, tr('alert_import_ok'), 'success');
             }
             inputJsonFile.value = '';
         };

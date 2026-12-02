@@ -11,7 +11,9 @@
 
     // Small non-blocking notification (replaces window.alert).
     // type: 'success' | 'error' | 'info'
-    // action (optional): { label, href } renders a link inside the toast
+    // action (optional): { label, href } renders a link inside the toast;
+    // { label, onClick } renders a button (e.g. "Undo"). Only the newest undo toast is kept:
+    // an older one would restore a state from before later changes.
     function toast(message, type = 'info', duration = 3500, action = null) {
         const region = global.document.getElementById('toast-region');
         if (!region || !message) return;
@@ -19,7 +21,20 @@
         el.className = `toast toast-${type}`;
         el.setAttribute('role', type === 'error' ? 'alert' : 'status');
         el.textContent = message;
-        if (action && action.href) {
+        if (action && action.onClick) {
+            region.querySelectorAll('.toast-undo').forEach(old => old.remove());
+            el.classList.add('toast-undo');
+            const button = global.document.createElement('button');
+            button.type = 'button';
+            button.className = 'toast-action';
+            button.textContent = action.label;
+            button.addEventListener('click', e => {
+                e.stopPropagation();
+                el.remove();
+                action.onClick();
+            });
+            el.append(' ', button);
+        } else if (action && action.href) {
             const link = global.document.createElement('a');
             link.className = 'toast-action';
             link.href = action.href;

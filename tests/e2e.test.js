@@ -171,6 +171,74 @@ test('clear asks for confirmation in an accessible dialog and stays empty after 
     assert.equal(await page.inputValue('#input-fullname'), '', 'cleared CV is not replaced by the sample');
 });
 
+test('replacing or deleting work can be undone (sample, clear, import, item removal)', async t => {
+    const { page } = await openApp(t);
+    const undo = async () => {
+        const button = page.locator('.toast-undo .toast-action');
+        await button.waitFor();
+        await button.click();
+        await page.locator('.toast-success', { hasText: /deshecho/ }).last().waitFor();
+        await page.locator('.toast').evaluateAll(toasts => toasts.forEach(el => el.remove()));
+    };
+    await page.locator('summary', { has: page.locator('[data-i18n="sec_personal"]') }).click();
+    await page.fill('#input-fullname', 'Ana López');
+
+    // "Ejemplo" over the user's own CV
+    await page.click('#btn-sample-data');
+    assert.equal(await page.inputValue('#input-fullname'), 'Alex Torto Ramos');
+    await undo();
+    assert.equal(await page.inputValue('#input-fullname'), 'Ana López');
+    assert.equal((await storedState(page)).fullname, 'Ana López', 'the restored CV is saved');
+
+    // Clear: the dialog offers a copy, and the result can be undone
+    await page.click('#btn-clear-data');
+    const [download] = await Promise.all([page.waitForEvent('download'), page.click('#modal-btn-backup')]);
+    assert.equal(download.suggestedFilename(), 'Ana_López_ProCVX.json');
+    await page.click('#modal-btn-confirm');
+    assert.equal(await page.inputValue('#input-fullname'), '');
+    await undo();
+    assert.equal(await page.inputValue('#input-fullname'), 'Ana López');
+    assert.equal(await page.locator('#experience-list .dynamic-item').count(), 3);
+
+    // Import over the current CV
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'procvx-'));
+    const file = path.join(dir, 'other.json');
+    fs.writeFileSync(file, JSON.stringify({ fullname: 'Otra Persona' }));
+    await page.setInputFiles('#input-json-file', file);
+    await page.locator('.toast-undo', { hasText: /correctamente/ }).waitFor();
+    assert.equal(await page.inputValue('#input-fullname'), 'Otra Persona');
+    await undo();
+    assert.equal(await page.inputValue('#input-fullname'), 'Ana López');
+
+    // Removing one experience
+    await page.locator('.accordion-item', { has: page.locator('#btn-add-experience') }).locator('summary').click();
+    const first = page.locator('#experience-list .dynamic-item').first();
+    assert.equal(await first.locator('.btn-remove-item').getAttribute('aria-label'), 'Eliminar: Gestor de Proyectos Senior');
+    await first.locator('.btn-remove-item').click();
+    await page.waitForFunction(() => document.querySelectorAll('#experience-list .dynamic-item').length === 2);
+    await undo();
+    assert.equal(await page.locator('#experience-list .dynamic-item').count(), 3);
+    assert.equal(await page.locator('#experience-list .exp-role').first().inputValue(), 'Gestor de Proyectos Senior');
+});
+
+test('section and item controls name what they act on (screen readers)', async t => {
+    const { page } = await openApp(t);
+    const labels = await page.locator('.section-toggle').evaluateAll(els => els.map(el => el.getAttribute('aria-label')));
+    assert.equal(new Set(labels).size, labels.length, 'every section toggle has its own label');
+    assert.ok(labels.includes('Activar/Desactivar sección: Experiencia Laboral'));
+    const up = page.locator('.accordion-item', { has: page.locator('#btn-add-experience') }).locator('.btn-section-up');
+    assert.equal(await up.getAttribute('aria-label'), 'Subir sección: Experiencia Laboral');
+});
+
+test('importing a file that is not a ProCVX CV explains what to choose instead', async t => {
+    const { page } = await openApp(t);
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'procvx-'));
+    const file = path.join(dir, 'broken.json');
+    fs.writeFileSync(file, '{oops');
+    await page.setInputFiles('#input-json-file', file);
+    await page.locator('.toast-error', { hasText: /no es un CV de ProCVX/ }).waitFor();
+});
+
 test('an added but empty item leaves no lone section heading in the preview', async t => {
     const { page } = await openApp(t);
     await page.click('#btn-clear-data');
