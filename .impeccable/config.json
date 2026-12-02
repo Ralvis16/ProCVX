@@ -8,6 +8,24 @@
         "value": "plus jakarta sans",
         "createdAt": "2026-12-02T23:30:04.808Z",
         "reason": "Font of the CV sheet templates, which the user asked not to touch; the editor UI uses Overpass"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "outfit",
+        "createdAt": "2026-12-02T23:39:26.622Z",
+        "reason": "Font of the A4 CV sheet templates, outside the editor design system by user decision"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-12-02T23:39:26.643Z",
+        "reason": "Font of the A4 CV sheet templates, outside the editor design system by user decision"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "jetbrains mono",
+        "createdAt": "2026-12-02T23:39:26.663Z",
+        "reason": "Font of the A4 CV sheet templates, outside the editor design system by user decision"
       }
     ]
   }
