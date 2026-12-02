@@ -156,7 +156,15 @@ document.addEventListener('DOMContentLoaded', () => {
         forms.updateControlsState();
         labelControls();
         markStations();
+        showSampleBanner();
         scheduleSave();
+    }
+
+    // While the sample CV is on screen, say so and offer a clean start (its 100 % is not the user's)
+    function showSampleBanner() {
+        const sample = isShowingSample();
+        $('sample-banner').hidden = !sample;
+        $('cv-completeness').hidden = sample;
     }
 
     // Each section row is a station on the editor's line: filled when any of its own
@@ -629,6 +637,16 @@ document.addEventListener('DOMContentLoaded', () => {
         closeModal('confirm-modal');
         offerUndo(before, tr('toast_cleared'));
     });
+    $('btn-start-cv').addEventListener('click', () => {
+        const before = takeSnapshot();
+        resetSectionOrderToDefault();
+        applyState({});
+        saveNow();
+        offerUndo(before, tr('toast_started'));
+        const personal = document.querySelector('.editor-accordion .accordion-item details');
+        if (personal) personal.open = true;
+        inputFullname.focus();
+    });
     // Download a copy of the CV without leaving the dialog
     $('modal-btn-backup')?.addEventListener('click', () => btnExportJson?.click());
 
@@ -689,17 +707,36 @@ document.addEventListener('DOMContentLoaded', () => {
     // ----------------------------------------------------
     // Export PDF (browser print)
     // ----------------------------------------------------
-    btnExportPdf.addEventListener('click', () => {
+    function printCv() {
         saveNow();
         const originalTitle = document.title;
         // The browser uses the page title as the default PDF file name
         document.title = `${getFileBaseName('Curriculum')}_ProCVX`;
         window.addEventListener('afterprint', () => {
             document.title = originalTitle;
-            suggestDonation();
+            askAboutPdf();
         }, { once: true });
         window.print();
+    }
+
+    // The first time, a short card explains the print dialog (destination, headers and footers)
+    btnExportPdf.addEventListener('click', () => {
+        if (readStorage(STORAGE_KEYS.printTipsSeen)) printCv();
+        else openModal('print-tips-modal');
     });
+    $('btn-print-continue')?.addEventListener('click', () => {
+        writeStorage(STORAGE_KEYS.printTipsSeen, '1');
+        closeModal('print-tips-modal');
+        printCv();
+    });
+
+    // afterprint also fires when the dialog is cancelled, so ask before thanking or asking for support
+    function askAboutPdf() {
+        setTimeout(() => toast(tr('toast_pdf_check'), 'info', 12000, [
+            { label: tr('btn_pdf_yes'), onClick: () => (donateHref && !donationSuggested ? suggestDonation() : toast(tr('toast_pdf_done'), 'success')) },
+            { label: tr('btn_pdf_steps'), onClick: () => openModal('print-tips-modal') }
+        ]), 400);
+    }
 
     // ----------------------------------------------------
     // Donations (only when config.donateUrl is set)
@@ -716,7 +753,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function suggestDonation() {
         if (!donateHref || donationSuggested) return;
         donationSuggested = true;
-        setTimeout(() => toast(tr('toast_donate'), 'info', 9000, { label: tr('toast_donate_action'), href: donateHref }), 600);
+        toast(tr('toast_donate'), 'info', 9000, { label: tr('toast_donate_action'), href: donateHref });
     }
 
     // ----------------------------------------------------

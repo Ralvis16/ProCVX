@@ -109,6 +109,24 @@
             footer_guides: "Guías para hacer tu CV",
             footer_guides_href: "guias/",
             footer_donate: "Apoya ProCVX",
+            sample_banner: "Este es un CV de ejemplo. Míralo para hacerte una idea o empieza el tuyo desde cero.",
+            btn_start_cv: "Empezar mi CV",
+            toast_started: "Formulario vacío. Empieza por tu nombre.",
+            guide_profile: "Guía: cómo escribir tu perfil, con 10 ejemplos",
+            guide_profile_href: "guias/perfil-profesional-cv/",
+            guide_experience: "¿Poca experiencia? Guía: qué poner en su lugar",
+            guide_experience_href: "guias/cv-sin-experiencia/",
+            print_tips_title: "Antes de guardar tu PDF",
+            print_tips_body: `<ol>
+                <li>En <strong>Destino</strong>, elige <strong>Guardar como PDF</strong>.</li>
+                <li>Desactiva <strong>Encabezados y pies de página</strong>, para que no salgan la fecha ni la dirección web.</li>
+                <li>En el móvil: pulsa <strong>Compartir</strong> y luego <strong>Guardar en Archivos</strong>.</li>
+            </ol>`,
+            btn_print_continue: "Abrir impresión",
+            toast_pdf_check: "¿Tienes tu PDF?",
+            btn_pdf_yes: "Sí, lo tengo",
+            btn_pdf_steps: "Ver los pasos",
+            toast_pdf_done: "¡Listo! Suerte con tu candidatura.",
             toast_donate: "¿Te ha sido útil ProCVX? Es gratis y sin anuncios gracias a tu apoyo.",
             toast_donate_action: "Invítame a un café",
             legal_title: "Aviso Legal",
@@ -325,6 +343,24 @@
             footer_guides: "Resume writing guides",
             footer_guides_href: "en/guides/",
             footer_donate: "Support ProCVX",
+            sample_banner: "This is a sample resume. Look through it for ideas or start your own from scratch.",
+            btn_start_cv: "Start my resume",
+            toast_started: "Empty form. Start with your name.",
+            guide_profile: "Guide: how to write your summary, with 10 examples",
+            guide_profile_href: "en/guides/resume-summary/",
+            guide_experience: "Little experience? Guide: what to add instead",
+            guide_experience_href: "en/guides/resume-no-experience/",
+            print_tips_title: "Before you save your PDF",
+            print_tips_body: `<ol>
+                <li>Under <strong>Destination</strong>, choose <strong>Save as PDF</strong>.</li>
+                <li>Turn off <strong>Headers and footers</strong>, so the date and web address do not appear.</li>
+                <li>On a phone: tap <strong>Share</strong>, then <strong>Save to Files</strong>.</li>
+            </ol>`,
+            btn_print_continue: "Open print",
+            toast_pdf_check: "Did you get your PDF?",
+            btn_pdf_yes: "Yes, I have it",
+            btn_pdf_steps: "See the steps",
+            toast_pdf_done: "Done! Good luck with your application.",
             toast_donate: "Was ProCVX useful? It stays free and ad-free thanks to your support.",
             toast_donate_action: "Buy me a coffee",
             legal_title: "Legal Notice",

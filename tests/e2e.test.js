@@ -671,16 +671,35 @@ test('donate link: hidden without a URL; with one, shown in the footer and sugge
     assert.equal(await link.getAttribute('href'), 'https://buymeacoffee.com/raniell166');
     assert.equal(await link.getAttribute('rel'), 'noopener');
 
-    // Simulate finishing the print dialog twice: the suggestion shows only once
+    // First print: the tips card comes first. After printing, the app asks before suggesting a donation
     await page.evaluate(() => { window.print = () => window.dispatchEvent(new Event('afterprint')); });
     await page.click('#btn-export-pdf');
-    const toastLink = page.locator('.toast .toast-action');
+    await page.click('#btn-print-continue');
+    await page.locator('.toast button.toast-action', { hasText: 'Sí, lo tengo' }).click();
+    const toastLink = page.locator('.toast a.toast-action');
     await toastLink.waitFor();
     assert.equal(await toastLink.getAttribute('href'), 'https://buymeacoffee.com/raniell166');
     assert.equal(await toastLink.innerText(), 'Invítame a un café');
+    // Second print: no tips card, and the donation is not suggested again
     await page.click('#btn-export-pdf');
-    await page.waitForTimeout(900);
-    assert.equal(await page.locator('.toast .toast-action').count(), 1);
+    assert.equal(await page.locator('#print-tips-modal.active').count(), 0);
+    await page.locator('.toast button.toast-action', { hasText: 'Sí, lo tengo' }).click();
+    await page.waitForTimeout(300);
+    assert.equal(await page.locator('.toast a.toast-action').count(), 1);
+});
+
+test('first visit: the sample is labelled and "Empezar mi CV" starts clean with undo', async t => {
+    const { page } = await openApp(t);
+    await page.locator('#sample-banner').waitFor();
+    assert.equal(await page.locator('#cv-completeness').isHidden(), true);
+    await page.click('#btn-start-cv');
+    assert.equal(await page.inputValue('#input-fullname'), '');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'input-fullname');
+    assert.equal(await page.locator('#sample-banner').isHidden(), true);
+    assert.equal(await page.locator('#cv-completeness').isVisible(), true);
+    await page.locator('.toast button.toast-action').last().click();
+    await page.locator('#sample-banner').waitFor();
+    assert.notEqual(await page.inputValue('#input-fullname'), '');
 });
 
 test('accessibility: no interactive content inside <summary> (Chrome Issues panel stays clean)', async t => {
@@ -762,6 +781,7 @@ test('Content-Security-Policy from _headers: the whole app and the guides work w
     await Promise.all([page.waitForEvent('download'), page.click('#btn-export-json')]);
     await page.evaluate(() => { window.print = () => window.dispatchEvent(new Event('afterprint')); });
     await page.click('#btn-export-pdf');
+    await page.click('#btn-print-continue');
     await page.click('.mobile-view-btn[data-view="preview"]').catch(() => {});
     await page.evaluate(() => navigator.serviceWorker.ready);
 

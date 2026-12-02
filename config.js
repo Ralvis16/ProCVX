@@ -9,7 +9,8 @@
             state: 'procvx-state',
             sectionOrder: 'procvx-section-order',
             theme: 'procvx-theme',
-            template: 'procvx-template'
+            template: 'procvx-template',
+            printTipsSeen: 'procvx-print-tips-seen'
         })
     });
 })(window);

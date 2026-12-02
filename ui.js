@@ -21,29 +21,35 @@
         el.className = `toast toast-${type}`;
         el.setAttribute('role', type === 'error' ? 'alert' : 'status');
         el.textContent = message;
-        if (action && action.onClick) {
+        // action: one {label, onClick} / {label, href}, or a list of them
+        const actions = Array.isArray(action) ? action : action ? [action] : [];
+        if (actions.some(a => a.onClick)) {
             region.querySelectorAll('.toast-undo').forEach(old => old.remove());
             el.classList.add('toast-undo');
-            const button = global.document.createElement('button');
-            button.type = 'button';
-            button.className = 'toast-action';
-            button.textContent = action.label;
-            button.addEventListener('click', e => {
-                e.stopPropagation();
-                el.remove();
-                action.onClick();
-            });
-            el.append(' ', button);
-        } else if (action && action.href) {
-            const link = global.document.createElement('a');
-            link.className = 'toast-action';
-            link.href = action.href;
-            link.target = '_blank';
-            link.rel = 'noopener';
-            link.textContent = action.label;
-            link.addEventListener('click', e => e.stopPropagation());
-            el.append(' ', link);
         }
+        actions.forEach(a => {
+            if (a.onClick) {
+                const button = global.document.createElement('button');
+                button.type = 'button';
+                button.className = 'toast-action';
+                button.textContent = a.label;
+                button.addEventListener('click', e => {
+                    e.stopPropagation();
+                    el.remove();
+                    a.onClick();
+                });
+                el.append(' ', button);
+            } else if (a.href) {
+                const link = global.document.createElement('a');
+                link.className = 'toast-action';
+                link.href = a.href;
+                link.target = '_blank';
+                link.rel = 'noopener';
+                link.textContent = a.label;
+                link.addEventListener('click', e => e.stopPropagation());
+                el.append(' ', link);
+            }
+        });
         region.appendChild(el);
         // Next frame so the CSS transition runs
         global.requestAnimationFrame(() => el.classList.add('visible'));
