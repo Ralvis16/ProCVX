@@ -104,7 +104,7 @@ def page(*, lang, title, description, path, body, breadcrumbs, depth, json_ld, a
     <meta property="og:url" content="{canonical}">
     <meta property="og:image" content="{SITE}og-image.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="theme-color" content="#090d16">
+    <meta name="theme-color" content="#0b1230">
     <link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="{up}fonts/fonts.css">
     <link rel="stylesheet" href="{up}guias/guias.css">
@@ -113,7 +113,7 @@ def page(*, lang, title, description, path, body, breadcrumbs, depth, json_ld, a
 <body>
     <header class="site-header">
         <div class="site-header-inner">
-            <a class="brand" href="{app}"><img src="{up}favicon.svg" alt="" width="32" height="32"><span class="brand-name">Pro<span>CVX</span></span></a>
+            <a class="brand" href="{app}"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Pro<span>CVX</span></span></a>
             <a class="header-cta" href="{app}">{L['header_cta']}</a>
         </div>
     </header>
