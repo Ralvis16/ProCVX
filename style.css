@@ -2297,20 +2297,46 @@ button.toast-action:focus-visible {
         background-color: transparent;
         border-color: var(--night-700);
     }
+    /* Editor / preview: tabs pinned under the header, never floating over fields */
+    body { padding-bottom: 0; }
     .mobile-view-switch {
-        background-color: var(--night-850);
-        border: 1px solid var(--night-600);
-        border-radius: var(--ui-radius);
+        position: sticky;
+        top: 0;
+        left: auto;
+        bottom: auto;
+        transform: none;
+        width: 100%;
+        gap: 0;
+        padding: 0;
+        border: 0;
+        border-bottom: 1px solid var(--night-700);
+        border-radius: 0;
+        background-color: var(--night-900);
+        box-shadow: none;
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
     }
     .mobile-view-btn {
+        flex: 1;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0.2rem 1rem 0;
+        border-radius: 0;
+        border-bottom: var(--line-width) solid transparent;
         font-family: var(--ui-font);
+        font-size: 0.78rem;
         font-weight: 700;
-        border-radius: 4px;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
         color: var(--porcelain-dim);
     }
-    .mobile-view-btn.active { background-color: var(--porcelain); color: var(--night-900); }
+    .mobile-view-btn:hover { color: var(--porcelain); }
+    .mobile-view-btn.active {
+        background-color: transparent;
+        color: var(--porcelain);
+        border-bottom-color: var(--ink-scarlet);
+    }
+    .toast-region { bottom: 1.5rem; }
 }
 
 /* Phones: logo and selectors share one row, actions fit one row, the line starts above the fold */

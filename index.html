@@ -32,9 +32,9 @@
     
     <!-- Idioma Dinámico: Definido en Javascript -->
     <!-- Fuentes y librerías alojadas en el propio sitio. Única petición externa: Cloudflare Web Analytics (sin cookies), al final del body -->
-    <link rel="stylesheet" href="fonts/fonts.css?v=33">
+    <link rel="stylesheet" href="fonts/fonts.css?v=34">
 
-    <link rel="stylesheet" href="style.css?v=33">
+    <link rel="stylesheet" href="style.css?v=34">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -151,6 +151,16 @@
                 </div>
             </div>
         </header>
+
+        <!-- Mobile: switch between editor and preview -->
+        <nav class="mobile-view-switch no-print" aria-label="Vista" data-i18n-aria="mobile_switch_label">
+            <button type="button" class="mobile-view-btn active" data-view="editor" aria-pressed="true">
+                <i data-lucide="edit-3"></i> <span data-i18n="mobile_edit">Editar</span>
+            </button>
+            <button type="button" class="mobile-view-btn" data-view="preview" aria-pressed="false">
+                <i data-lucide="eye"></i> <span data-i18n="mobile_preview">Vista previa</span>
+            </button>
+        </nav>
 
         <!-- Main Workspace -->
         <main class="workspace">
@@ -672,32 +682,23 @@
         </div>
     </div>
 
-    <!-- Mobile: switch between editor and preview -->
-    <nav class="mobile-view-switch no-print" aria-label="Vista" data-i18n-aria="mobile_switch_label">
-        <button type="button" class="mobile-view-btn active" data-view="editor" aria-pressed="true">
-            <i data-lucide="edit-3"></i> <span data-i18n="mobile_edit">Editar</span>
-        </button>
-        <button type="button" class="mobile-view-btn" data-view="preview" aria-pressed="false">
-            <i data-lucide="eye"></i> <span data-i18n="mobile_preview">Vista previa</span>
-        </button>
-    </nav>
 
     <!-- Toast notifications -->
     <div class="toast-region no-print" id="toast-region" role="status" aria-live="polite"></div>
 
     <!-- Scripts: defer = the page is painted first, scripts run in order once the HTML is parsed -->
-    <script defer src="vendor/icons.js?v=33"></script>
+    <script defer src="vendor/icons.js?v=34"></script>
     <script defer src="vendor/Sortable.min.js"></script>
-    <script defer src="config.js?v=33"></script>
-    <script defer src="storage.js?v=33"></script>
-    <script defer src="utils.js?v=33"></script>
-    <script defer src="ui.js?v=33"></script>
-    <script defer src="i18n.js?v=33"></script>
-    <script defer src="sample-data.js?v=33"></script>
-    <script defer src="forms.js?v=33"></script>
-    <script defer src="render.js?v=33"></script>
-    <script defer src="sections.js?v=33"></script>
-    <script defer src="script.js?v=33"></script>
+    <script defer src="config.js?v=34"></script>
+    <script defer src="storage.js?v=34"></script>
+    <script defer src="utils.js?v=34"></script>
+    <script defer src="ui.js?v=34"></script>
+    <script defer src="i18n.js?v=34"></script>
+    <script defer src="sample-data.js?v=34"></script>
+    <script defer src="forms.js?v=34"></script>
+    <script defer src="render.js?v=34"></script>
+    <script defer src="sections.js?v=34"></script>
+    <script defer src="script.js?v=34"></script>
     <!-- Cloudflare Web Analytics (cookieless). Its host is allowed in the CSP of _headers -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2322de99ae1841678ec6ea683b10c55a"}'></script>
     
