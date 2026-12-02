@@ -369,13 +369,15 @@ document.addEventListener('DOMContentLoaded', () => {
     getOptions(langContainer).forEach(option => option.addEventListener('click', (e) => {
         e.stopPropagation();
         const lang = option.getAttribute('data-lang');
+        // Checked before updateLanguage(), which translates the section titles
+        const showingSample = isShowingSample();
         closeDropdown(langContainer);
         currentLanguage = translations[lang] ? lang : DEFAULT_LANGUAGE;
         writeStorage(STORAGE_KEYS.language, currentLanguage);
         markLanguage(lang);
         updateLanguage(lang);
         // If the untouched sample is showing, reload it in the new language
-        if (isShowingSample()) loadSample();
+        if (showingSample) loadSample();
     }));
 
     // ----------------------------------------------------
@@ -481,8 +483,15 @@ document.addEventListener('DOMContentLoaded', () => {
         return SAMPLE_DATA[lang] || SAMPLE_DATA.es;
     }
 
+    // The CV content (section titles and toggles left out: they are not user content here).
+    // Same key order for the state and the samples, so the JSON strings can be compared.
+    const CONTENT_KEYS = Object.keys(SAMPLE_DATA.es).sort();
+    const contentOf = state => JSON.stringify(CONTENT_KEYS.map(key => state[key] ?? null));
+
+    // True only while the sample is untouched: any edit (not just the name) makes it the user's CV
     function isShowingSample() {
-        return Object.values(SAMPLE_DATA).some(sample => sample.fullname === inputFullname.value);
+        const current = contentOf(collectState());
+        return Object.values(SAMPLE_DATA).some(sample => contentOf(sample) === current);
     }
 
     function loadSample() {
@@ -587,7 +596,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const reader = new FileReader();
         reader.onload = (e) => {
             const importedState = parseJson(e.target.result);
-            if (!importedState || typeof importedState !== 'object' || Array.isArray(importedState)) {
+            // A JSON object with none of our fields (e.g. some other app's file) would empty the CV
+            const isCv = importedState && typeof importedState === 'object' && !Array.isArray(importedState)
+                && CONTENT_KEYS.some(key => key in importedState);
+            if (!isCv) {
                 toast(tr('alert_import_error'), 'error');
             } else {
                 applyState(importedState);

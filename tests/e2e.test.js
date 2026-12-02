@@ -182,6 +182,17 @@ test('language switch translates the UI and the untouched sample', async t => {
     assert.equal(await page.locator('[data-i18n="sec_education"]').innerText(), 'Education');
 });
 
+test('language switch keeps an edited sample (even with the sample name unchanged)', async t => {
+    const { page } = await openApp(t);
+    await page.locator('.accordion-item', { has: page.locator('#btn-add-experience') }).locator('summary').click();
+    await page.locator('#experience-list .exp-role').first().fill('Mi puesto real');
+    await page.click('#lang-dropdown-header');
+    await page.click('#lang-dropdown-menu [data-lang="en"]');
+    assert.equal(await page.inputValue('#input-title-education'), 'Education', 'UI still translated');
+    assert.equal(await page.locator('#experience-list .exp-role').first().inputValue(), 'Mi puesto real');
+    assert.match(await page.locator('#preview-experience').innerText(), /Mi puesto real/);
+});
+
 test('theme and template dropdowns work with the keyboard and expose ARIA state', async t => {
     const { page } = await openApp(t);
     const header = page.locator('#theme-dropdown-header');
@@ -275,6 +286,14 @@ test('JSON export → import round trip; invalid files show a toast, not an aler
     await page.setInputFiles('#input-json-file', huge);
     await page.locator('.toast-error', { hasText: /5 MB/ }).waitFor();
     assert.equal(await page.inputValue('#input-fullname'), 'Alex Torto Ramos', 'oversized file ignored');
+
+    const foreign = path.join(dir, 'package.json');
+    fs.writeFileSync(foreign, JSON.stringify({ name: 'other-app', version: '1.0.0' }));
+    await page.locator('.toast').evaluateAll(toasts => toasts.forEach(el => el.remove()));
+    await page.setInputFiles('#input-json-file', foreign);
+    await page.locator('.toast-error').waitFor();
+    assert.equal(await page.inputValue('#input-fullname'), 'Alex Torto Ramos', 'a non-CV JSON does not empty the CV');
+    assert.equal((await storedState(page)).fullname, 'Alex Torto Ramos');
 
     const good = path.join(dir, 'good.json');
     fs.writeFileSync(good, JSON.stringify({
