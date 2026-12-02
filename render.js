@@ -242,10 +242,10 @@
             bar.setAttribute('aria-valuenow', String(pct));
             $('completeness-fill').style.width = pct + '%';
             $('cv-completeness').classList.toggle('is-complete', missing.length === 0);
-            const label = t.completeness_label.replace('{pct}', pct);
+            $('completeness-pct').textContent = t.completeness_label.replace('{pct}', pct);
             $('completeness-text').textContent = missing.length === 0
-                ? `${label} · ${t.completeness_done}`
-                : `${label} · ${t.completeness_missing.replace('{items}', missing.join(', '))}`;
+                ? t.completeness_done
+                : t.completeness_missing.replace('{items}', missing.join(', '));
         }
 
         function render(state) {

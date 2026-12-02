@@ -1,0 +1,444 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T23:38:29+00:00",
+  "title": "Design System: ProCVX",
+  "extensions": {
+    "colorMeta": {
+      "night-900": {
+        "role": "neutral",
+        "displayName": "Midnight Enamel",
+        "tonalRamp": [
+          "#0b1230",
+          "#0f1739",
+          "#141d47",
+          "#26326b",
+          "#3a4784",
+          "#5f6ca8",
+          "#8c96bf",
+          "#b3bcdb"
+        ]
+      },
+      "night-850": {
+        "role": "neutral",
+        "displayName": "Raised Night",
+        "tonalRamp": [
+          "#0b1230",
+          "#0f1739",
+          "#141d47",
+          "#26326b",
+          "#3a4784",
+          "#5f6ca8",
+          "#8c96bf",
+          "#b3bcdb"
+        ]
+      },
+      "night-800": {
+        "role": "neutral",
+        "displayName": "Field Night",
+        "tonalRamp": [
+          "#0b1230",
+          "#0f1739",
+          "#141d47",
+          "#26326b",
+          "#3a4784",
+          "#5f6ca8",
+          "#8c96bf",
+          "#b3bcdb"
+        ]
+      },
+      "night-700": {
+        "role": "neutral",
+        "displayName": "Rule Night",
+        "tonalRamp": [
+          "#0b1230",
+          "#0f1739",
+          "#141d47",
+          "#26326b",
+          "#3a4784",
+          "#5f6ca8",
+          "#8c96bf",
+          "#b3bcdb"
+        ]
+      },
+      "night-600": {
+        "role": "neutral",
+        "displayName": "Plate Edge",
+        "tonalRamp": [
+          "#0b1230",
+          "#0f1739",
+          "#141d47",
+          "#26326b",
+          "#3a4784",
+          "#5f6ca8",
+          "#8c96bf",
+          "#b3bcdb"
+        ]
+      },
+      "porcelain": {
+        "role": "neutral",
+        "displayName": "Porcelain",
+        "tonalRamp": [
+          "#26326b",
+          "#4b5a9e",
+          "#8c96bf",
+          "#b3bcdb",
+          "#d3d9ec",
+          "#e4e8f4",
+          "#eef1f8",
+          "#f4f6fb"
+        ]
+      },
+      "porcelain-dim": {
+        "role": "neutral",
+        "displayName": "Porcelain Dim",
+        "tonalRamp": [
+          "#26326b",
+          "#4b5a9e",
+          "#8c96bf",
+          "#b3bcdb",
+          "#d3d9ec",
+          "#e4e8f4",
+          "#eef1f8",
+          "#f4f6fb"
+        ]
+      },
+      "porcelain-faint": {
+        "role": "neutral",
+        "displayName": "Porcelain Faint",
+        "tonalRamp": [
+          "#26326b",
+          "#4b5a9e",
+          "#8c96bf",
+          "#b3bcdb",
+          "#d3d9ec",
+          "#e4e8f4",
+          "#eef1f8",
+          "#f4f6fb"
+        ]
+      },
+      "ink-scarlet": {
+        "role": "primary",
+        "displayName": "Signal Scarlet",
+        "tonalRamp": [
+          "#3a0509",
+          "#62080f",
+          "#8c0c17",
+          "#c10f1e",
+          "#e21d2d",
+          "#f05561",
+          "#f88d95",
+          "#fcd2d5"
+        ]
+      },
+      "ink-scarlet-hover": {
+        "role": "primary",
+        "displayName": "Scarlet Brake",
+        "tonalRamp": [
+          "#3a0509",
+          "#62080f",
+          "#8c0c17",
+          "#c10f1e",
+          "#e21d2d",
+          "#f05561",
+          "#f88d95",
+          "#fcd2d5"
+        ]
+      },
+      "ink-cobalt": {
+        "role": "secondary",
+        "displayName": "Cobalt Line",
+        "tonalRamp": [
+          "#0c1a52",
+          "#132a85",
+          "#1d3fc0",
+          "#2b59f0",
+          "#4a74fb",
+          "#6b93ff",
+          "#a9c0ff",
+          "#dbe5ff"
+        ]
+      },
+      "ink-cobalt-solid": {
+        "role": "secondary",
+        "displayName": "Cobalt Plate",
+        "tonalRamp": [
+          "#0c1a52",
+          "#132a85",
+          "#1d3fc0",
+          "#2b59f0",
+          "#4a74fb",
+          "#6b93ff",
+          "#a9c0ff",
+          "#dbe5ff"
+        ]
+      },
+      "ink-amber": {
+        "role": "tertiary",
+        "displayName": "Warning Amber",
+        "tonalRamp": [
+          "#3d2c00",
+          "#6b4e00",
+          "#9c7200",
+          "#cc9600",
+          "#ffc20e",
+          "#ffd24f",
+          "#ffe28e",
+          "#fff2c9"
+        ]
+      },
+      "ink-green": {
+        "role": "tertiary",
+        "displayName": "Arrival Green",
+        "tonalRamp": [
+          "#06301a",
+          "#0b4f2a",
+          "#127040",
+          "#1f9653",
+          "#35c46a",
+          "#62d58c",
+          "#9be6b5",
+          "#d4f6e0"
+        ]
+      },
+      "field-edge": {
+        "role": "neutral",
+        "displayName": "Field Edge",
+        "tonalRamp": [
+          "#0b1230",
+          "#0f1739",
+          "#141d47",
+          "#26326b",
+          "#3a4784",
+          "#5f6ca8",
+          "#8c96bf",
+          "#b3bcdb"
+        ]
+      },
+      "line-track": {
+        "role": "neutral",
+        "displayName": "Line Track",
+        "canonical": "rgba(244, 246, 251, 0.3)",
+        "tonalRamp": [
+          "#26326b",
+          "#3a4784",
+          "#51566d",
+          "#5f6ca8",
+          "#8c96bf",
+          "#b3bcdb",
+          "#d3d9ec",
+          "#f4f6fb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Editor column title."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "ProCVX wordmark."
+      },
+      "station": {
+        "displayName": "Station",
+        "purpose": "Section names on the line, tracked caps."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Field input text."
+      },
+      "helper": {
+        "displayName": "Helper",
+        "purpose": "Explanatory text in porcelain-dim."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field and selector labels."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Uppercase button plates."
+      }
+    },
+    "shadows": [
+      {
+        "name": "menu-drop",
+        "value": "0 12px 28px rgba(2, 4, 14, 0.55)",
+        "purpose": "Dropdown menus."
+      },
+      {
+        "name": "toast-drop",
+        "value": "0 12px 30px rgba(0, 0, 0, 0.45)",
+        "purpose": "Toasts."
+      },
+      {
+        "name": "dialog-drop",
+        "value": "0 24px 60px rgba(0, 0, 0, 0.55)",
+        "purpose": "Modal dialogs."
+      },
+      {
+        "name": "sheet-drop",
+        "value": "0 24px 60px rgba(0, 0, 0, 0.5)",
+        "purpose": "The A4 sheet on the workspace."
+      },
+      {
+        "name": "field-focus",
+        "value": "0 0 0 3px rgba(107, 147, 255, 0.28)",
+        "purpose": "Focused inputs."
+      }
+    ],
+    "motion": [
+      {
+        "name": "plate-change",
+        "value": "0.15s ease",
+        "purpose": "Button, field and station-name colour/border changes."
+      },
+      {
+        "name": "interchange",
+        "value": "0.2s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Open station ring scaling to 1.5x."
+      },
+      {
+        "name": "dialog-enter",
+        "value": "0.25s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Dialog transform on open."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "none",
+        "purpose": "Station, dialog and button transitions are removed under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "1024px"
+      },
+      {
+        "name": "phone",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single scarlet plate: the PDF action.",
+      "html": "<div style=\"background:#0b1230;padding:16px\"><button class=\"ds-btn ds-btn-primary\">Imprimir PDF</button></div>",
+      "css": ":host{--ui-font:'Overpass','Segoe UI',system-ui,sans-serif;--night-900:#0b1230;--night-850:#0f1739;--night-800:#141d47;--night-700:#26326b;--night-600:#3a4784;--field-edge:#5f6ca8;--line-track:rgba(244,246,251,.3);--porcelain:#f4f6fb;--porcelain-dim:#b3bcdb;--porcelain-faint:#8c96bf;--ink-scarlet:#e21d2d;--ink-scarlet-hover:#c10f1e;--ink-cobalt:#6b93ff;--ink-cobalt-solid:#2b59f0;--ink-amber:#ffc20e;--ink-green:#35c46a;--line-width:4px;--ui-radius:6px}.ds-btn{font-family:var(--ui-font);font-size:.78rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;border-radius:var(--ui-radius);padding:.5rem .95rem .4rem;border:1px solid transparent;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,color .15s ease}.ds-btn:focus-visible{outline:2px solid var(--ink-cobalt);outline-offset:2px}.ds-btn-primary{background:var(--ink-scarlet);color:#fff}.ds-btn-primary:hover{background:var(--ink-scarlet-hover)}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Porcelain outline plate for header actions.",
+      "html": "<div style=\"background:#0b1230;padding:16px\"><button class=\"ds-btn ds-btn-secondary\">Guardar datos</button></div>",
+      "css": ":host{--ui-font:'Overpass','Segoe UI',system-ui,sans-serif;--night-900:#0b1230;--night-850:#0f1739;--night-800:#141d47;--night-700:#26326b;--night-600:#3a4784;--field-edge:#5f6ca8;--line-track:rgba(244,246,251,.3);--porcelain:#f4f6fb;--porcelain-dim:#b3bcdb;--porcelain-faint:#8c96bf;--ink-scarlet:#e21d2d;--ink-scarlet-hover:#c10f1e;--ink-cobalt:#6b93ff;--ink-cobalt-solid:#2b59f0;--ink-amber:#ffc20e;--ink-green:#35c46a;--line-width:4px;--ui-radius:6px}.ds-btn{font-family:var(--ui-font);font-size:.78rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;border-radius:var(--ui-radius);padding:.5rem .95rem .4rem;border:1px solid transparent;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,color .15s ease}.ds-btn:focus-visible{outline:2px solid var(--ink-cobalt);outline-offset:2px}.ds-btn-secondary{background:transparent;border-color:var(--night-600);color:var(--porcelain)}.ds-btn-secondary:hover{background:var(--night-800);border-color:var(--porcelain-dim)}"
+    },
+    {
+      "name": "Add Item Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Dashed plate for adding a repeatable item; turns solid on hover.",
+      "html": "<div style=\"background:#0b1230;padding:16px\"><button class=\"ds-btn ds-btn-outline\">+ Añadir experiencia</button></div>",
+      "css": ":host{--ui-font:'Overpass','Segoe UI',system-ui,sans-serif;--night-900:#0b1230;--night-850:#0f1739;--night-800:#141d47;--night-700:#26326b;--night-600:#3a4784;--field-edge:#5f6ca8;--line-track:rgba(244,246,251,.3);--porcelain:#f4f6fb;--porcelain-dim:#b3bcdb;--porcelain-faint:#8c96bf;--ink-scarlet:#e21d2d;--ink-scarlet-hover:#c10f1e;--ink-cobalt:#6b93ff;--ink-cobalt-solid:#2b59f0;--ink-amber:#ffc20e;--ink-green:#35c46a;--line-width:4px;--ui-radius:6px}.ds-btn{font-family:var(--ui-font);font-size:.78rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;border-radius:var(--ui-radius);padding:.5rem .95rem .4rem;border:1px solid transparent;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,color .15s ease}.ds-btn:focus-visible{outline:2px solid var(--ink-cobalt);outline-offset:2px}.ds-btn-outline{background:transparent;border:1px dashed var(--night-600);color:var(--porcelain-dim)}.ds-btn-outline:hover{border-color:var(--porcelain-dim);border-style:solid;color:var(--porcelain);background:var(--night-800)}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Night field with tracked label; cobalt border and halo on focus.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-name\">NOMBRE COMPLETO</label><input id=\"ds-name\" placeholder=\"Ana García\"></div>",
+      "css": ":host{--ui-font:'Overpass','Segoe UI',system-ui,sans-serif;--night-900:#0b1230;--night-850:#0f1739;--night-800:#141d47;--night-700:#26326b;--night-600:#3a4784;--field-edge:#5f6ca8;--line-track:rgba(244,246,251,.3);--porcelain:#f4f6fb;--porcelain-dim:#b3bcdb;--porcelain-faint:#8c96bf;--ink-scarlet:#e21d2d;--ink-scarlet-hover:#c10f1e;--ink-cobalt:#6b93ff;--ink-cobalt-solid:#2b59f0;--ink-amber:#ffc20e;--ink-green:#35c46a;--line-width:4px;--ui-radius:6px}.ds-field{background:var(--night-900);padding:16px;display:flex;flex-direction:column;gap:6px;font-family:var(--ui-font)}.ds-field label{font-size:.72rem;font-weight:700;letter-spacing:.08em;color:var(--porcelain-dim)}.ds-field input{font-family:var(--ui-font);font-size:1rem;min-height:42px;padding:.65rem .85rem;background:var(--night-800);border:1px solid var(--field-edge);border-radius:var(--ui-radius);color:var(--porcelain);caret-color:var(--ink-cobalt);outline:none;transition:border-color .15s ease,box-shadow .15s ease}.ds-field input::placeholder{color:var(--porcelain-faint)}.ds-field input:hover{border-color:var(--porcelain-faint)}.ds-field input:focus{border-color:var(--ink-cobalt);box-shadow:0 0 0 3px rgba(107,147,255,.28)}"
+    },
+    {
+      "name": "Station Line",
+      "kind": "custom",
+      "refersTo": "station-line",
+      "description": "Signature: each section is a station. Dot = filled, ring = empty, dashed = hidden, scarlet segment + large ring = open.",
+      "html": "<ol class=\"ds-line\"><li data-station=\"filled\"><span>Información personal</span></li><li data-station=\"filled\" class=\"open\"><span>Experiencia laboral</span></li><li data-station=\"empty\"><span>Certificaciones</span></li><li class=\"hidden\"><span>Voluntariado</span></li><li data-station=\"filled\"><span>Idiomas</span></li></ol>",
+      "css": ":host{--ui-font:'Overpass','Segoe UI',system-ui,sans-serif;--night-900:#0b1230;--night-850:#0f1739;--night-800:#141d47;--night-700:#26326b;--night-600:#3a4784;--field-edge:#5f6ca8;--line-track:rgba(244,246,251,.3);--porcelain:#f4f6fb;--porcelain-dim:#b3bcdb;--porcelain-faint:#8c96bf;--ink-scarlet:#e21d2d;--ink-scarlet-hover:#c10f1e;--ink-cobalt:#6b93ff;--ink-cobalt-solid:#2b59f0;--ink-amber:#ffc20e;--ink-green:#35c46a;--line-width:4px;--ui-radius:6px}.ds-line{list-style:none;margin:0;padding:8px 16px;background:var(--night-900);font-family:var(--ui-font)}.ds-line li{--line-color:var(--line-track);position:relative;padding-left:2.25rem;min-height:3.5rem;display:flex;align-items:center;border-bottom:1px solid var(--night-800)}.ds-line li::before{content:'';position:absolute;left:11px;top:0;bottom:-1px;width:var(--line-width);background:var(--line-color)}.ds-line li:first-child::before{top:1.75rem}.ds-line li:last-child::before{bottom:calc(100% - 1.75rem)}.ds-line li::after{content:'';position:absolute;left:5px;top:calc(1.75rem - 8px);width:16px;height:16px;border-radius:50%;box-sizing:border-box;border:3px solid var(--porcelain);background:var(--night-900);z-index:1;transition:transform .2s cubic-bezier(.16,1,.3,1)}.ds-line li[data-station=filled]::after{background:var(--porcelain)}.ds-line li.open{--line-color:var(--ink-scarlet)}.ds-line li.open::after{transform:scale(1.5);background:var(--night-900)}.ds-line li.hidden::before{width:0;background:none;border-left:var(--line-width) dashed var(--night-600)}.ds-line li.hidden::after{border-color:var(--night-600);background:var(--night-900)}.ds-line span{color:var(--porcelain);font-size:.86rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.ds-line li.open span{font-weight:800}.ds-line li.hidden span{color:var(--porcelain-faint)}.ds-line li:hover span{color:#fff}"
+    },
+    {
+      "name": "Progress Line",
+      "kind": "custom",
+      "refersTo": "progress",
+      "description": "Amber stretch of line ending at a terminus ring; green when complete.",
+      "html": "<div class=\"ds-prog\"><div class=\"ds-bar\"><div class=\"ds-fill\"></div></div><span>80 %</span></div>",
+      "css": ":host{--ui-font:'Overpass','Segoe UI',system-ui,sans-serif;--night-900:#0b1230;--night-850:#0f1739;--night-800:#141d47;--night-700:#26326b;--night-600:#3a4784;--field-edge:#5f6ca8;--line-track:rgba(244,246,251,.3);--porcelain:#f4f6fb;--porcelain-dim:#b3bcdb;--porcelain-faint:#8c96bf;--ink-scarlet:#e21d2d;--ink-scarlet-hover:#c10f1e;--ink-cobalt:#6b93ff;--ink-cobalt-solid:#2b59f0;--ink-amber:#ffc20e;--ink-green:#35c46a;--line-width:4px;--ui-radius:6px}.ds-prog{display:flex;align-items:center;gap:.9rem;padding:16px;background:var(--night-900);font-family:var(--ui-font)}.ds-bar{position:relative;flex:0 0 9rem;height:var(--line-width);background:var(--night-700)}.ds-fill{width:80%;height:100%;background:var(--ink-amber)}.ds-bar::after{content:'';position:absolute;right:-6px;top:calc(50% - 6px);width:12px;height:12px;border-radius:50%;box-sizing:border-box;border:3px solid var(--ink-amber);background:var(--night-900)}.ds-prog span{font-size:.78rem;font-weight:800;letter-spacing:.08em;color:var(--porcelain)}"
+    },
+    {
+      "name": "Dropdown",
+      "kind": "nav",
+      "refersTo": "dropdown-menu",
+      "description": "Header selector menu; active item is a cobalt plate.",
+      "html": "<div class=\"ds-dd\"><div class=\"ds-dd-h\">Moderno ▾</div><div class=\"ds-dd-m\"><div class=\"ds-dd-i active\">Moderno</div><div class=\"ds-dd-i\">Minimalista</div><div class=\"ds-dd-i\">Clásico</div></div></div>",
+      "css": ":host{--ui-font:'Overpass','Segoe UI',system-ui,sans-serif;--night-900:#0b1230;--night-850:#0f1739;--night-800:#141d47;--night-700:#26326b;--night-600:#3a4784;--field-edge:#5f6ca8;--line-track:rgba(244,246,251,.3);--porcelain:#f4f6fb;--porcelain-dim:#b3bcdb;--porcelain-faint:#8c96bf;--ink-scarlet:#e21d2d;--ink-scarlet-hover:#c10f1e;--ink-cobalt:#6b93ff;--ink-cobalt-solid:#2b59f0;--ink-amber:#ffc20e;--ink-green:#35c46a;--line-width:4px;--ui-radius:6px}.ds-dd{background:var(--night-900);padding:16px;font-family:var(--ui-font);color:var(--porcelain);display:flex;flex-direction:column;gap:6px;width:200px}.ds-dd-h{border:1px solid var(--night-600);border-radius:var(--ui-radius);min-height:40px;display:flex;align-items:center;padding:0 .85rem;font-size:.85rem;cursor:pointer}.ds-dd-h:hover{border-color:var(--porcelain-dim);background:var(--night-800)}.ds-dd-m{background:var(--night-850);border:1px solid var(--night-600);border-radius:var(--ui-radius);box-shadow:0 12px 28px rgba(2,4,14,.55);padding:.35rem}.ds-dd-i{border-radius:4px;font-size:.9rem;padding:.45rem .6rem;cursor:pointer}.ds-dd-i:hover{background:var(--night-700)}.ds-dd-i.active{background:var(--ink-cobalt-solid);color:#fff}"
+    },
+    {
+      "name": "Toast",
+      "kind": "custom",
+      "refersTo": "toast",
+      "description": "Status as a station dot; Undo as a cobalt link.",
+      "html": "<div style=\"background:#0b1230;padding:16px\"><div class=\"ds-toast ok\">CV sustituido por el ejemplo <button>Deshacer</button></div></div>",
+      "css": ":host{--ui-font:'Overpass','Segoe UI',system-ui,sans-serif;--night-900:#0b1230;--night-850:#0f1739;--night-800:#141d47;--night-700:#26326b;--night-600:#3a4784;--field-edge:#5f6ca8;--line-track:rgba(244,246,251,.3);--porcelain:#f4f6fb;--porcelain-dim:#b3bcdb;--porcelain-faint:#8c96bf;--ink-scarlet:#e21d2d;--ink-scarlet-hover:#c10f1e;--ink-cobalt:#6b93ff;--ink-cobalt-solid:#2b59f0;--ink-amber:#ffc20e;--ink-green:#35c46a;--line-width:4px;--ui-radius:6px}.ds-toast{position:relative;display:inline-flex;gap:.75rem;align-items:center;background:var(--night-850);border:1px solid var(--night-600);border-radius:var(--ui-radius);color:var(--porcelain);padding:.75rem 1rem .75rem 2.1rem;box-shadow:0 12px 30px rgba(0,0,0,.45);font-family:var(--ui-font);font-size:.9rem}.ds-toast::before{content:'';position:absolute;left:.85rem;top:calc(50% - 5px);width:10px;height:10px;border-radius:50%;background:var(--porcelain-dim)}.ds-toast.ok::before{background:var(--ink-green)}.ds-toast button{background:none;border:0;color:var(--ink-cobalt);font:inherit;font-weight:700;cursor:pointer}.ds-toast button:hover{color:#a9c0ff}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Midnight Line",
+    "overview": "The editor is a transit diagram printed on midnight-blue enamel. The CV is a journey with one destination, the PDF. Every editor section is a station on one continuous vertical line, so the user reads what is done, empty or hidden without opening anything. Type and rules are porcelain on night; colour appears only as line ink, and each ink has exactly one job.\n\nThe world is flat, dense and signage-like. Labels, station names and buttons are set in tracked caps from Overpass, a Highway Gothic descendant. Geometry is 4px strokes, rings and dots, at 45 and 90 degrees only, with square-ish 6px corners. Depth comes from tonal steps of night blue, with shadows reserved for things that float above the ground.\n\nThe system covers the editor chrome only: header band, editor column, the station line, fields, buttons, dropdowns, dialogs, toasts and the workspace ground. The A4 CV sheet is product output with its own templates, themes and fonts; it sits on the midnight ground untouched.",
+    "keyCharacteristics": [
+      "Midnight enamel ground everywhere on screen; porcelain type and hairline rules.",
+      "Four line inks, one job each: scarlet, cobalt, amber, green.",
+      "One continuous 4px line in the editor gutter; sections are stations.",
+      "Tracked uppercase Overpass for signage; regular Overpass for body.",
+      "Flat at rest; tonal layering, not shadow, separates surfaces."
+    ],
+    "rules": [
+      {
+        "name": "The One Job Rule",
+        "body": "Each ink means one thing. Scarlet is go and open; cobalt is focus and selection; amber is missing; green is complete. Never use an ink as decoration or as a second meaning.",
+        "section": "colors"
+      },
+      {
+        "name": "The Single Scarlet Rule",
+        "body": "One scarlet plate per screen: the PDF action. Scarlet elsewhere is only line (the open segment, the logo) or a destructive confirmation inside a dialog.",
+        "section": "colors"
+      },
+      {
+        "name": "The Signage Caps Rule",
+        "body": "Uppercase with tracking is only for things a traveller reads at a glance: station names, button plates, selector labels, the percentage. Running text and input stays sentence case.",
+        "section": "typography"
+      },
+      {
+        "name": "The Floating-Only Shadow Rule",
+        "body": "A shadow means \"this sits above the line\". Buttons, fields, rows and stations never carry a resting shadow; hover never lifts.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Line Geometry Rule",
+        "body": "Line work is 4px, and runs at 45 or 90 degrees. Station markers are 16px rings with a 3px stroke; the terminus ring is 12px with a 3px stroke.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do keep every screen surface on the night ramp, with porcelain text and hairline night rules.",
+      "Do give each ink its single job: scarlet for the PDF action and the open station, cobalt for focus and selection, amber for missing, green for complete.",
+      "Do show section state on the line (dot, ring, dashed segment, scarlet interchange) before anything else.",
+      "Do draw line work at 4px, at 45 or 90 degrees, ending in rings or dots.",
+      "Do set signage (station names, button plates, selector labels) in tracked uppercase Overpass 700–800.",
+      "Do use 6px corners for plates, fields and cards; 4px inside menus and cards; 10px for dialogs only.",
+      "Do show focus as a 2px cobalt outline with a 2px offset, or the cobalt border plus halo on fields."
+    ],
+    "donts": [
+      "Don't restyle the A4 sheet, its templates, themes or fonts from the editor's tokens.",
+      "Don't add gradients, glows, glass blur or hover lifts to buttons or the header.",
+      "Don't use a coloured side stripe for status; status reads as a station dot.",
+      "Don't add a second scarlet plate beside the PDF action.",
+      "Don't put section icons back in front of station names; the marker is the icon.",
+      "Don't use amber or green for anything except missing and complete."
+    ]
+  }
+}

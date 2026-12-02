@@ -32,9 +32,9 @@
     
     <!-- Idioma Dinámico: Definido en Javascript -->
     <!-- Fuentes y librerías alojadas en el propio sitio. Única petición externa: Cloudflare Web Analytics (sin cookies), al final del body -->
-    <link rel="stylesheet" href="fonts/fonts.css?v=32">
+    <link rel="stylesheet" href="fonts/fonts.css?v=33">
 
-    <link rel="stylesheet" href="style.css?v=32">
+    <link rel="stylesheet" href="style.css?v=33">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -64,7 +64,7 @@
         <!-- Control Header -->
         <header class="app-header no-print">
             <div class="header-logo">
-                <div class="logo-icon"><i data-lucide="briefcase"></i></div>
+                <div class="logo-icon" aria-hidden="true"></div>
                 <div class="logo-text">
                     <h1>Pro<span>CVX</span><span class="visually-hidden" data-i18n="h1_tagline">: creador de currículum gratis sin registro</span></h1>
                 </div>
@@ -121,12 +121,12 @@
                     <div class="lang-selector custom-dropdown" id="lang-dropdown-container">
                         <span class="selector-label" id="lang-label" data-i18n="lang_label">Idioma:</span>
                         <button type="button" class="dropdown-header" id="lang-dropdown-header" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-dropdown-menu" aria-labelledby="lang-label lang-selected-text">
-                            <span class="selected-text" id="lang-selected-text">🇪🇸 ES</span>
+                            <span class="selected-text" id="lang-selected-text">ES</span>
                             <i data-lucide="chevron-down" class="dropdown-icon"></i>
                         </button>
                         <ul class="dropdown-menu" id="lang-dropdown-menu" role="listbox" aria-labelledby="lang-label">
-                            <li class="dropdown-item active" data-lang="es" role="option" tabindex="-1" aria-selected="true">🇪🇸 ES</li>
-                            <li class="dropdown-item" data-lang="en" role="option" tabindex="-1" aria-selected="false">🇺🇸 EN</li>
+                            <li class="dropdown-item active" data-lang="es" role="option" tabindex="-1" aria-selected="true">ES</li>
+                            <li class="dropdown-item" data-lang="en" role="option" tabindex="-1" aria-selected="false">EN</li>
                         </ul>
                     </div>
                 </div>
@@ -161,8 +161,11 @@
                         <h2><i data-lucide="edit-3"></i> <span data-i18n="editor_title">Editor de Datos</span></h2>
                         <span class="helper-text" data-i18n="editor_subtitle">Rellena los campos y mira la vista previa en tiempo real.</span>
                         <div class="completeness" id="cv-completeness">
-                            <div class="completeness-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="completeness-text" id="completeness-bar">
-                                <span class="completeness-fill" id="completeness-fill"></span>
+                            <div class="completeness-line">
+                                <div class="completeness-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="completeness-pct completeness-text" id="completeness-bar">
+                                    <span class="completeness-fill" id="completeness-fill"></span>
+                                </div>
+                                <span class="completeness-pct" id="completeness-pct"></span>
                             </div>
                             <p class="completeness-text" id="completeness-text"></p>
                         </div>
@@ -683,18 +686,18 @@
     <div class="toast-region no-print" id="toast-region" role="status" aria-live="polite"></div>
 
     <!-- Scripts: defer = the page is painted first, scripts run in order once the HTML is parsed -->
-    <script defer src="vendor/icons.js?v=32"></script>
+    <script defer src="vendor/icons.js?v=33"></script>
     <script defer src="vendor/Sortable.min.js"></script>
-    <script defer src="config.js?v=32"></script>
-    <script defer src="storage.js?v=32"></script>
-    <script defer src="utils.js?v=32"></script>
-    <script defer src="ui.js?v=32"></script>
-    <script defer src="i18n.js?v=32"></script>
-    <script defer src="sample-data.js?v=32"></script>
-    <script defer src="forms.js?v=32"></script>
-    <script defer src="render.js?v=32"></script>
-    <script defer src="sections.js?v=32"></script>
-    <script defer src="script.js?v=32"></script>
+    <script defer src="config.js?v=33"></script>
+    <script defer src="storage.js?v=33"></script>
+    <script defer src="utils.js?v=33"></script>
+    <script defer src="ui.js?v=33"></script>
+    <script defer src="i18n.js?v=33"></script>
+    <script defer src="sample-data.js?v=33"></script>
+    <script defer src="forms.js?v=33"></script>
+    <script defer src="render.js?v=33"></script>
+    <script defer src="sections.js?v=33"></script>
+    <script defer src="script.js?v=33"></script>
     <!-- Cloudflare Web Analytics (cookieless). Its host is allowed in the CSP of _headers -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2322de99ae1841678ec6ea683b10c55a"}'></script>
     

@@ -1,6 +1,6 @@
 // ProCVX - Service worker: lets the app work offline.
 // Only the app's own static files are cached; the user's CV data lives in localStorage, never here.
-const CACHE_NAME = 'procvx-v32';
+const CACHE_NAME = 'procvx-v33';
 
 const APP_SHELL = [
     './',
@@ -22,6 +22,8 @@ const APP_SHELL = [
     './vendor/icons.js',
     './vendor/Sortable.min.js',
     './fonts/fonts.css',
+    './fonts/files/overpass-latin.woff2',
+    './fonts/files/overpass-latin-ext.woff2',
     './fonts/files/jetbrains-mono-latin-400-normal.woff2',
     './fonts/files/jetbrains-mono-latin-500-normal.woff2',
     './fonts/files/jetbrains-mono-latin-ext-400-normal.woff2',

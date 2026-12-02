@@ -155,7 +155,19 @@ document.addEventListener('DOMContentLoaded', () => {
         renderer.render(collectState());
         forms.updateControlsState();
         labelControls();
+        markStations();
         scheduleSave();
+    }
+
+    // Each section row is a station on the editor's line: filled when any of its own
+    // fields has text (section title inputs and the level selects do not count)
+    const SECTION_TITLE_INPUTS = new Set(Object.values(SECTION_TITLE_DEFAULTS).map(([inputId]) => inputId));
+    function markStations() {
+        document.querySelectorAll('.editor-accordion .accordion-item').forEach(section => {
+            const filled = Array.from(section.querySelectorAll('.accordion-content input:not([type="file"]):not([type="checkbox"]), .accordion-content textarea'))
+                .some(field => !SECTION_TITLE_INPUTS.has(field.id) && field.value.trim());
+            section.dataset.station = filled ? 'filled' : 'empty';
+        });
     }
 
     // Screen readers: every row has the same buttons, so each label names its section or item

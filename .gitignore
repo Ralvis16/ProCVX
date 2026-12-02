@@ -16,3 +16,12 @@ package-lock.json
 
 # Python
 __pycache__/
+
+# Impeccable working material (keep only config, design.json and surface briefs)
+.impeccable/critique/
+.impeccable/live/
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/refs/
+.impeccable/review/
+.impeccable/hook.cache.json

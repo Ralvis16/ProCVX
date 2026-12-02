@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-12-02T23:30:04.808Z",
+        "reason": "Font of the CV sheet templates, which the user asked not to touch; the editor UI uses Overpass"
+      }
+    ]
+  }
+}
