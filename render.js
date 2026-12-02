@@ -166,18 +166,13 @@
             setContact('preview-linkedin', 'cv-contact-linkedin-container', state.linkedin, 'url');
         }
 
-        // Renders one list into its preview container; hides the section when the list is empty.
+        // Renders one list into its preview container; hides the section when no item is filled in
+        // (an added but empty block must not leave a lone heading in the PDF).
         function renderLists(state, t) {
             LIST_SECTIONS.forEach(([key, sectionId, containerId, isShown]) => {
-                const items = state[key];
-                const section = $(sectionId);
-                if (items.length === 0) {
-                    section.style.display = 'none';
-                    $(containerId).innerHTML = '';
-                    return;
-                }
-                section.style.display = 'flex';
-                $(containerId).innerHTML = items.filter(isShown).map(item => html[key](item, t)).join('');
+                const items = state[key].filter(isShown);
+                $(sectionId).style.display = items.length === 0 ? 'none' : 'flex';
+                $(containerId).innerHTML = items.map(item => html[key](item, t)).join('');
             });
         }
 
@@ -205,9 +200,9 @@
         function renderLanguages(state, t) {
             const container = $('preview-languages-list');
             container.innerHTML = '';
-            state.languages.forEach(lang => {
+            const named = state.languages.filter(lang => lang.name.trim());
+            named.forEach(lang => {
                 const name = lang.name.trim();
-                if (!name) return;
                 const level = lang.level.trim();
                 const row = document.createElement('div');
                 row.className = 'cv-language-row';
@@ -216,7 +211,7 @@
                 row.append(strong, ' ' + (t[LEVEL_LABEL_KEYS[level]] || level));
                 container.appendChild(row);
             });
-            $('cv-section-languages').style.display = state.languages.length === 0 ? 'none' : 'block';
+            $('cv-section-languages').style.display = named.length === 0 ? 'none' : 'block';
         }
 
         // Progress bar telling the user which essential fields are still missing

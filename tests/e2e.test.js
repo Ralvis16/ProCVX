@@ -171,6 +171,24 @@ test('clear asks for confirmation in an accessible dialog and stays empty after 
     assert.equal(await page.inputValue('#input-fullname'), '', 'cleared CV is not replaced by the sample');
 });
 
+test('an added but empty item leaves no lone section heading in the preview', async t => {
+    const { page } = await openApp(t);
+    await page.click('#btn-clear-data');
+    await page.click('#modal-btn-confirm');
+    await modalIsClosed(page, 'confirm-modal');
+    await page.locator('.accordion-item', { has: page.locator('#btn-add-experience') }).locator('summary').click();
+    await page.click('#btn-add-experience');
+    await page.locator('.accordion-item', { has: page.locator('#btn-add-language') }).locator('summary').click();
+    await page.click('#btn-add-language');
+    assert.equal(await page.locator('#cv-section-experience').isHidden(), true);
+    assert.equal(await page.locator('#cv-section-languages').isHidden(), true);
+
+    await page.locator('#experience-list .exp-role').fill('QA');
+    await page.locator('#languages-list .lang-name').fill('Inglés');
+    assert.equal(await page.locator('#cv-section-experience').isVisible(), true);
+    assert.equal(await page.locator('#cv-section-languages').isVisible(), true);
+});
+
 test('language switch translates the UI and the untouched sample', async t => {
     const { page } = await openApp(t);
     await page.click('#lang-dropdown-header');

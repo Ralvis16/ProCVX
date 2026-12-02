@@ -116,6 +116,12 @@ test('every file the website needs is published (not ignored) and exists', () =>
     }
 });
 
+test('the service worker cache is renamed with every release (run tools/bump-version.js)', () => {
+    // An old cache name keeps the files of the first install: offline, they get mixed with new ones
+    const versions = [...read('index.html').matchAll(/\?v=(\d+)"/g)].map(m => Number(m[1]));
+    assert.match(read('sw.js'), new RegExp(`const CACHE_NAME = 'procvx-v${Math.max(...versions)}';`));
+});
+
 test('vendor/icons.js contains exactly the icons used in the code (run tools/build-icons.js)', () => {
     global.window = global;
     delete require.cache[require.resolve('../vendor/icons.js')];
