@@ -1245,6 +1245,7 @@ body {
 /* TEMPLATE: MINIMAL (1 Column) */
 body.template-minimal .cv-body {
     grid-template-columns: 1fr;
+    align-content: start; /* rows keep their height instead of stretching to fill the sheet */
     gap: 2rem;
 }
 body.template-minimal .cv-side-col,
@@ -2548,4 +2549,14 @@ button.toast-action:focus-visible {
         outline: 2px solid var(--ink-cobalt);
         outline-offset: 2px;
     }
+}
+
+/* Hints for empty CV fields: visible while editing, never in the PDF */
+.cv-placeholder {
+    color: #9aa3b5 !important;
+    font-style: italic;
+}
+@media print {
+    .cv-placeholder,
+    .cv-print-hidden { display: none !important; }
 }

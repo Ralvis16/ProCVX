@@ -402,11 +402,21 @@ document.addEventListener('DOMContentLoaded', () => {
         saveNow();
     }));
 
+    // Two-column templates read worse in applicant tracking systems: say so once per visit
+    let atsHintShown = false;
     getOptions(templateContainer).forEach(option => option.addEventListener('click', (e) => {
         e.stopPropagation();
-        applyTemplate(option.getAttribute('data-template'));
+        const template = option.getAttribute('data-template');
+        applyTemplate(template);
         closeDropdown(templateContainer);
         saveNow();
+        if (template !== 'minimal' && !atsHintShown) {
+            atsHintShown = true;
+            toast(tr('toast_tmpl_ats'), 'info', 12000, {
+                label: tr('btn_use_minimal'),
+                onClick: () => { applyTemplate('minimal'); saveNow(); }
+            });
+        }
     }));
 
     getOptions(langContainer).forEach(option => option.addEventListener('click', (e) => {

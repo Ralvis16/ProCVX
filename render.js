@@ -22,8 +22,8 @@
             return `
             <div class="cv-item-block">
                 <div class="cv-item-header">
-                    <div class="cv-item-title">${role ? escapeHtml(role) : t.lbl_exp_role}</div>
-                    <div class="cv-item-meta">${company ? escapeHtml(company) : t.lbl_exp_company}</div>
+                    <div class="cv-item-title">${role ? escapeHtml(role) : `<span class="cv-placeholder">${t.lbl_exp_role}</span>`}</div>
+                    <div class="cv-item-meta">${company ? escapeHtml(company) : `<span class="cv-placeholder">${t.lbl_exp_company}</span>`}</div>
                 </div>
                 <div class="cv-item-dates">${escapeHtml(dates)}</div>
                 ${hasRealText(desc) ? `<div class="cv-item-desc">${formatDescHtml(desc)}</div>` : ''}
@@ -49,8 +49,8 @@
         education({ degree, school, dates }, t) {
             return `
             <div class="cv-item-block">
-                <div class="cv-item-title">${degree ? escapeHtml(degree) : t.lbl_edu_degree}</div>
-                <div class="cv-item-meta">${school ? escapeHtml(school) : t.lbl_edu_school}</div>
+                <div class="cv-item-title">${degree ? escapeHtml(degree) : `<span class="cv-placeholder">${t.lbl_edu_degree}</span>`}</div>
+                <div class="cv-item-meta">${school ? escapeHtml(school) : `<span class="cv-placeholder">${t.lbl_edu_school}</span>`}</div>
                 <div class="cv-item-dates">${escapeHtml(dates)}</div>
             </div>
         `;
@@ -126,8 +126,12 @@
             });
         }
 
+        // Empty fields show a hint on screen only: .cv-placeholder is hidden when printing,
+        // so the PDF never carries text the user did not write
         function setText(id, value, fallback) {
-            $(id).textContent = value.trim() !== '' ? value : fallback;
+            const empty = value.trim() === '';
+            $(id).textContent = empty ? fallback : value;
+            $(id).classList.toggle('cv-placeholder', empty);
         }
 
         function setContact(id, containerId, value, type = 'text') {
@@ -157,6 +161,8 @@
             setText('preview-fullname', nameToDisplay, t.lbl_fullname);
             setText('preview-title', state.title, t.lbl_title);
             setText('preview-summary', state.summary, t.lbl_summary + '...');
+            // An empty profile prints no heading at all
+            $('cv-section-summary').classList.toggle('cv-print-hidden', state.summary.trim() === '');
 
             setContact('preview-email', 'cv-contact-email-container', state.email, 'email');
             setContact('preview-phone', 'cv-contact-phone-container', state.phone, 'phone');

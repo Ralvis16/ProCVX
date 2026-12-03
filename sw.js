@@ -1,6 +1,6 @@
 // ProCVX - Service worker: lets the app work offline.
 // Only the app's own static files are cached; the user's CV data lives in localStorage, never here.
-const CACHE_NAME = 'procvx-v39';
+const CACHE_NAME = 'procvx-v40';
 
 const APP_SHELL = [
     './',

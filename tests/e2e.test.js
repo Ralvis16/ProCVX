@@ -813,3 +813,18 @@ test('duplicating an item copies its values below it, with its own ids', async t
     assert.ok(copy.labelFor.startsWith(copy.id + '-'));
     assert.equal(await page.locator('#preview-experience .cv-item-title').count(), before + 1);
 });
+
+test('hints for empty fields show on screen but never print', async t => {
+    const { page } = await openApp(t);
+    await page.click('#btn-start-cv');
+    await page.fill('#input-fullname', 'Lucía Pérez');
+    await page.evaluate(() => { document.getElementById('btn-add-experience').closest('details').open = true; });
+    await page.click('#btn-add-experience');
+    await page.locator('.exp-role').first().fill('Camarera de sala');
+    await page.locator('#preview-experience .cv-placeholder').first().waitFor();
+    await page.emulateMedia({ media: 'print' });
+    const printed = await page.evaluate(() => [...document.querySelectorAll('.cv-placeholder, .cv-print-hidden')]
+        .filter(el => getComputedStyle(el).display !== 'none').length);
+    assert.equal(printed, 0, 'no hint text and no empty profile heading in the PDF');
+    assert.equal(await page.locator('#preview-fullname').innerText(), 'Lucía Pérez');
+});
