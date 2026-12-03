@@ -81,7 +81,8 @@
 
         skills(names) {
             return `<div class="cv-tags">${
-                names.map(name => `<span class="cv-tag">${escapeHtml(name)}</span>`).join('')
+                // The comma is invisible but stays in the PDF text, so ATS read "Jira, Power BI" as two tools
+                names.map((name, i) => `<span class="cv-tag">${escapeHtml(name)}${i < names.length - 1 ? '<span class="cv-tag-sep">, </span>' : ''}</span>`).join('')
             }</div>`;
         }
     });

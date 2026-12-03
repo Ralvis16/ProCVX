@@ -34,8 +34,8 @@ test('volunteer and certification HTML omit empty optional lines', () => {
     assert.doesNotMatch(cert, /cv-item-meta|cv-item-dates/);
 });
 
-test('skills HTML renders one escaped tag per skill', () => {
-    assert.equal(html.skills(['a', '<b>']), '<div class="cv-tags"><span class="cv-tag">a</span><span class="cv-tag">&lt;b&gt;</span></div>');
+test('skills HTML renders one escaped tag per skill, with a hidden comma between them for ATS', () => {
+    assert.equal(html.skills(['a', '<b>']), '<div class="cv-tags"><span class="cv-tag">a<span class="cv-tag-sep">, </span></span><span class="cv-tag">&lt;b&gt;</span></div>');
 });
 
 test('every default section title has a translation in every language', () => {

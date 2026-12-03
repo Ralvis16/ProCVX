@@ -846,3 +846,13 @@ test('printing with gaps first shows what to review', async t => {
     assert.equal(await page.locator('#print-tips-body').isHidden(), true, 'tips already seen');
     assert.equal(await page.locator('#btn-print-continue').innerText(), 'IMPRIMIR IGUALMENTE');
 });
+
+test('the caption above the sheet names the template and explains the side column', async t => {
+    const { page } = await openApp(t);
+    assert.match(await page.locator('#sheet-caption').innerText(), /Moderno.*columna lateral/);
+    await page.click('#template-dropdown-header');
+    await page.click('#template-dropdown-menu [data-template="minimal"]');
+    const caption = await page.locator('#sheet-caption').innerText();
+    assert.match(caption, /Minimalista/);
+    assert.doesNotMatch(caption, /columna lateral/);
+});

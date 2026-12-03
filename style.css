@@ -2636,3 +2636,59 @@ button.toast-action:focus-visible {
     /* Clear dialog: its three buttons fit on one row */
     #confirm-modal .modal-box { width: 580px; max-width: calc(100vw - 2rem); }
 }
+
+@media screen {
+    /* Field labels in sentence case: easier to read than spaced capitals (buttons and stations keep the signage caps) */
+    .form-group label {
+        text-transform: none;
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 0.005em;
+    }
+
+    /* Caption above the sheet: which template is in use */
+    /* The caption takes its own row above the sheet (wrapping keeps the sheet scrolling from the top) */
+    .preview-panel { flex-wrap: wrap; align-content: flex-start; }
+    .sheet-caption { flex-basis: 100%; }
+    .sheet-caption {
+        max-width: 794px;
+        width: 100%;
+        margin: 0 auto 0.75rem;
+        color: var(--porcelain-dim);
+        font-family: var(--ui-font);
+        font-size: 0.82rem;
+        line-height: 1.45;
+        text-align: center;
+    }
+
+    /* Legend for the line: what each station shape means */
+    .line-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem 1rem;
+        margin: 0.5rem 0 0;
+        font-size: 0.78rem;
+        color: var(--porcelain-faint);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 0.4rem; }
+    .legend-mark {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        border: 3px solid var(--porcelain);
+        box-sizing: border-box;
+    }
+    .legend-mark.is-filled { background: var(--porcelain); }
+    .legend-mark.is-hidden { border: 3px dashed var(--night-600); }
+}
+
+/* Separator between tool tags: out of sight and out of the layout, still in the PDF text layer */
+.cv-tag { position: relative; }
+.cv-tag-sep {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    color: transparent;
+    pointer-events: none;
+    user-select: text;
+}

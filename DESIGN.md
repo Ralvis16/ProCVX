@@ -185,11 +185,11 @@ A cold night-blue ramp carries every surface and rule; four saturated transit in
 - **Station** (700, 0.86rem, 0.06em, uppercase): section names on the line; 800 when the station is open.
 - **Body** (400, 1rem): field input text; 1rem keeps iOS from zooming.
 - **Helper** (400, 0.9rem; 0.82rem for the progress sentence): explanatory text in porcelain-dim.
-- **Label** (700, 0.72rem, 0.08em): field labels. Header selector labels use 0.7rem, uppercase.
+- **Label** (600, 0.85rem, sentence case): field labels. Header selector labels use 0.7rem, uppercase.
 - **Button** (700, 0.78rem, 0.07em, uppercase): all button plates. The progress percentage uses 800, 0.78rem, 0.08em, uppercase.
 
 ### Named Rules
-**The Signage Caps Rule.** Uppercase with tracking is only for things a traveller reads at a glance: station names, button plates, selector labels, the percentage. Running text and input stays sentence case.
+**The Signage Caps Rule.** Uppercase with tracking is only for things a traveller reads at a glance: station names, button plates, selector labels, the percentage, the Oculta tag. Field labels, running text and input stay sentence case.
 
 ## Layout
 
@@ -197,7 +197,9 @@ Two columns on desktop: a 64px header band across the top, the editor column on 
 
 The line lives in a 2.25rem left gutter on each section row. The stroke is centred 13px from the row edge; each station marker sits 1.75rem down the row. Rows are at least 3.5rem tall and separated by 1px night-800 rules. The line starts at the first station and stops at the last.
 
-At 1024px and below, the header wraps with 1rem padding and an Editar / Vista previa switch toggles the two columns. At 640px and below, logo and selectors share one row, selector labels become visually hidden, the four secondary actions sit in a 4-column row as 52px-tall plates with the icon over a visible caps label (0.62rem, 0.06em), the scarlet PDF plate runs full width below them, and the editor pads 1.25rem by 1rem. Long station names wrap rather than truncate.
+At 1024px and below, the header wraps with 1rem padding and an Editar / Vista previa switch toggles the two columns. At 1024px and below every header control, selector and the Empezar plate is at least 44px tall. At 640px and below, logo and selectors share one row, selector labels become visually hidden, Guardar copia and Más sit side by side (0.75rem labels), the PDF plate runs full width below them, and the editor pads 1.25rem by 1rem. Long station names wrap rather than truncate.
+
+Above the sheet, a one-line porcelain-dim caption names the template in use; for the two-column templates it also says which sections go in the side column.
 
 ## Elevation & Depth
 
@@ -226,7 +228,7 @@ Signage plates: tracked caps, flat colour, no lift.
 - **Shape:** 6px corners; padding 0.5rem 0.95rem 0.4rem (slightly less below to optically centre the caps).
 - **Primary:** scarlet plate with white text. Hover deepens to scarlet-hover. No gradient, glow, filter or translate.
 - **Secondary:** transparent with a 1px night-600 border and porcelain text. Hover fills night-800 and lightens the border to porcelain-dim.
-- **Phone action row (≤640px):** secondary plates stack the icon over a visible 0.62rem caps label, four across; labels are never hidden.
+- **Phone action row (≤640px):** Guardar copia and Más side by side, 44px tall, 0.75rem caps labels; labels are never hidden.
 - **Secondary danger:** hover tints scarlet at 14 %, scarlet border, pink text (#ff8a92).
 - **Outline (add item):** 1px dashed night-600 border, porcelain-dim text; hover turns the border solid porcelain-dim and fills night-800. The dash echoes the "not yet on the line" state.
 - **Transitions:** background, border and colour over 0.15s ease; none under reduced motion.
@@ -235,10 +237,11 @@ Signage plates: tracked caps, flat colour, no lift.
 - **Style:** night-800 fill, 1px field-edge border, 6px corners, porcelain text, porcelain-faint placeholder.
 - **Hover:** border goes porcelain-faint.
 - **Focus:** cobalt border plus the 3px cobalt halo; caret is cobalt.
-- **Labels:** porcelain-dim, 0.72rem, 700, 0.08em tracking.
+- **Labels:** porcelain-dim, 0.85rem, 600, sentence case.
+- **Empty-field hints on the sheet:** grey italic `.cv-placeholder` text; hidden when printing, so the PDF only carries what the user wrote.
 
 ### Dropdowns (theme, template, language)
-- **Header:** transparent, 1px night-600 border, 6px corners, min 40px tall; hover fills night-800.
+- **Header:** transparent, 1px night-600 border, 6px corners, min 40px tall (44px on touch widths); hover fills night-800.
 - **Menu:** night-850, 1px night-600 border, 6px corners, 0.35rem padding, menu drop shadow.
 - **Item:** 4px corners, 0.9rem; hover night-700; active is a cobalt-solid plate with white text.
 
@@ -249,26 +252,35 @@ Signage plates: tracked caps, flat colour, no lift.
 ### Navigation (header band)
 - Night-900 band, 64px, 1px night-700 bottom rule.
 - Mark: a porcelain 22px ring (4px stroke) on a 4px scarlet line, the interchange.
-- Selectors and secondary actions as porcelain outline plates; the scarlet PDF plate sits rightmost.
-- Mobile switch (≤1024px): night-850 pill with 6px corners; the active option is a porcelain plate with night text.
+- Selectors, Guardar copia and Más as porcelain outline plates; the scarlet PDF plate sits rightmost.
+- **Más menu:** a disclosure under its button with Abrir copia, Ejemplo and Limpiar; same surface as dropdown menus, 44px rows, Limpiar in pink. Closes on choice, Escape or an outside click; focus returns to Más.
+- **While the sample shows:** Empezar mi CV takes the scarlet plate and the PDF plate drops to a secondary outline, so there is only one scarlet action.
+- Mobile switch (≤1024px): Editar / Vista previa tabs pinned under the header; the active tab has a scarlet underline.
 
 ### The Station Line (signature)
 Each editor section row is a station. `data-station` is set by script from the section's own fields.
 - **Track:** 4px line-track segment per row, joined across rows into one line.
 - **Filled:** solid porcelain dot (16px).
 - **Empty:** hollow porcelain ring, night fill.
-- **Hidden (section disabled):** the segment becomes a 4px dashed night-600 line, the ring turns night-600, and the station name drops to porcelain-faint.
+- **Hidden (section disabled):** the segment becomes a 4px dashed night-600 line, the ring turns night-600, the station name drops to porcelain-faint and may wrap, and a dashed "Oculta" tag follows the name (desktop and tablet).
+- **Legend:** one helper line under the privacy note shows the three marks (dot = has content, ring = empty, dashed = hidden from the CV).
 - **Open:** the row's segment turns scarlet and the ring scales to 1.5x as an interchange (0.2s, cubic-bezier(0.16, 1, 0.3, 1)); the name goes to 800.
 - **Station name:** porcelain, tracked caps; hover goes to white. Section icons are hidden; the station marker replaces them.
 
 ### Progress
 A short 9rem stretch of 4px line on a night-700 track, filled amber, ending in a 12px amber terminus ring. At 100 % the fill and terminus turn solid green. The percentage sits beside it in tracked caps, with the missing items in a helper sentence below.
 
+### Sample banner and save status
+While the sample CV shows, a night-850 card explains it and offers Empezar mi CV; the progress meter hides. Under it, a helper line with a green lock says the CV is stored only in this browser.
+
+### Print card
+Before printing, one dialog combines the review and the tips. The review is an amber advice box (amber border at 45 %, 8 % fill) listing what is missing and how many job or study details are empty; the primary plate then reads Imprimir igualmente. The numbered print steps show the first time and on request. With nothing to review and the tips already seen, the PDF button prints directly.
+
 ### Dialogs
 Night-900 box, 1px night-600 border, 10px corners, dialog drop shadow, over a rgba(4, 7, 20, 0.78) overlay without blur. Headline in Overpass 800; body text porcelain-dim; warning icon amber. Enters with a 0.25s cubic-bezier(0.16, 1, 0.3, 1) transform.
 
 ### Toasts
-Night-850, 1px night-600 border, 6px corners, toast drop shadow. Status is a 10px station dot at the left: porcelain-dim for neutral, green for success, scarlet for error. The Undo action is a cobalt text link.
+Night-850, 1px night-600 border, 6px corners, toast drop shadow. Status is a 10px station dot at the left: porcelain-dim for neutral, green for success, scarlet for error. The Undo action is a cobalt text link. Undo toasts last 12s and pause while hovered or focused; toasts with actions close only through their buttons or the timer.
 
 ### Boundary: the A4 sheet
 The CV sheet, its three templates, four colour themes, the `--cv-*` tokens and its fonts (Outfit, Plus Jakarta Sans, JetBrains Mono) are product output, not part of this system. The editor only supplies the midnight ground and the sheet's drop shadow; selection inside the sheet uses a pale blue (#c9d6ff) instead of cobalt-solid.
@@ -277,7 +289,7 @@ The CV sheet, its three templates, four colour themes, the `--cv-*` tokens and i
 
 ### Do:
 - **Do** keep every screen surface on the night ramp, with porcelain text and hairline night rules.
-- **Do** give each ink its single job: scarlet for the PDF action and the open station, cobalt for focus and selection, amber for missing, green for complete.
+- **Do** give each ink its single job: scarlet for the main action and the open station, cobalt for focus and selection, amber for missing and for advice before printing, green for complete.
 - **Do** show section state on the line (dot, ring, dashed segment, scarlet interchange) before anything else.
 - **Do** draw line work at 4px, at 45 or 90 degrees, ending in rings or dots.
 - **Do** set signage (station names, button plates, selector labels) in tracked uppercase Overpass 700–800.
@@ -288,6 +300,6 @@ The CV sheet, its three templates, four colour themes, the `--cv-*` tokens and i
 - **Don't** restyle the A4 sheet, its templates, themes or fonts from the editor's tokens.
 - **Don't** add gradients, glows, glass blur or hover lifts to buttons or the header.
 - **Don't** use a coloured side stripe for status; status reads as a station dot.
-- **Don't** add a second scarlet plate beside the PDF action.
+- **Don't** show two scarlet plates at once: while the sample shows, Empezar mi CV is the scarlet one.
 - **Don't** put section icons back in front of station names; the marker is the icon.
-- **Don't** use amber or green for anything except missing and complete.
+- **Don't** use amber or green for anything except missing/advice and complete.

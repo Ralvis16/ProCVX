@@ -394,6 +394,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const templateName = $('template-current-name');
         if (themeName) themeName.textContent = activeName(themeContainer);
         if (templateName) templateName.textContent = activeName(templateContainer);
+        const caption = $('sheet-caption');
+        if (caption) {
+            const twoColumns = !document.body.classList.contains('template-minimal');
+            caption.textContent = tr(twoColumns ? 'sheet_caption_columns' : 'sheet_caption')
+                .replace('{name}', activeName(templateContainer));
+        }
     }
 
     getOptions(themeContainer).forEach(option => option.addEventListener('click', (e) => {
@@ -425,6 +431,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const lang = option.getAttribute('data-lang');
         // Checked before updateLanguage(), which translates the section titles
         const showingSample = isShowingSample();
+        const changed = lang !== currentLanguage;
         closeDropdown(langContainer);
         currentLanguage = translations[lang] ? lang : DEFAULT_LANGUAGE;
         writeStorage(STORAGE_KEYS.language, currentLanguage);
@@ -432,6 +439,8 @@ document.addEventListener('DOMContentLoaded', () => {
         updateLanguage(lang);
         // If the untouched sample is showing, reload it in the new language
         if (showingSample) loadSample();
+        // The resume follows the interface language: say so when it is the user's own CV
+        else if (changed) toast(tr('toast_lang_titles'), 'info', 7000);
     }));
 
     // ----------------------------------------------------
