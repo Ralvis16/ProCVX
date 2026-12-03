@@ -2560,3 +2560,17 @@ button.toast-action:focus-visible {
     .cv-placeholder,
     .cv-print-hidden { display: none !important; }
 }
+
+@media screen {
+    /* Print check: what to review before the PDF, in the advice colour */
+    .print-check {
+        border: 1px solid rgba(255, 194, 14, 0.45);
+        background: rgba(255, 194, 14, 0.08);
+        border-radius: var(--ui-radius);
+        padding: 0.75rem 1rem;
+        margin-bottom: 1rem;
+    }
+    .print-check p { margin: 0 0 0.35rem; color: var(--ink-amber); font-weight: 700; }
+    .print-check ul { margin: 0; padding-left: 1.1rem; color: var(--porcelain); }
+    .print-check li + li { margin-top: 0.25rem; }
+}

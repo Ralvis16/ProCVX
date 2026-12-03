@@ -738,10 +738,37 @@ document.addEventListener('DOMContentLoaded', () => {
         window.print();
     }
 
-    // The first time, a short card explains the print dialog (destination, headers and footers)
+    // What to review before printing: missing essentials, plus empty fields inside list items
+    // (name, title and profile are already in the missing list)
+    function printIssues() {
+        const issues = [];
+        const missing = $('cv-completeness')?.dataset.missing;
+        if (missing) issues.push(tr('print_check_missing').replace('{items}', missing));
+        const hints = [...document.querySelectorAll('#cv-preview-sheet .cv-item-block .cv-placeholder')]
+            .filter(el => el.offsetParent !== null).length;
+        if (hints > 0) issues.push(tr(hints === 1 ? 'print_check_hints_one' : 'print_check_hints').replace('{n}', hints));
+        return issues;
+    }
+
+    // One card before printing: the review (when something is missing) and, the first time
+    // or on request, the steps for the print dialog (destination, headers and footers)
+    function openPrintModal({ withTips }) {
+        const issues = printIssues();
+        $('print-check-list').replaceChildren(...issues.map(text => {
+            const li = document.createElement('li');
+            li.textContent = text;
+            return li;
+        }));
+        $('print-check').hidden = issues.length === 0;
+        $('print-tips-body').hidden = !withTips;
+        $('btn-print-continue').textContent = tr(issues.length ? 'btn_print_anyway' : 'btn_print_continue');
+        openModal('print-tips-modal');
+    }
+
     btnExportPdf.addEventListener('click', () => {
-        if (readStorage(STORAGE_KEYS.printTipsSeen)) printCv();
-        else openModal('print-tips-modal');
+        const withTips = !readStorage(STORAGE_KEYS.printTipsSeen);
+        if (!withTips && printIssues().length === 0) printCv();
+        else openPrintModal({ withTips });
     });
     $('btn-print-continue')?.addEventListener('click', () => {
         writeStorage(STORAGE_KEYS.printTipsSeen, '1');
@@ -753,7 +780,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function askAboutPdf() {
         setTimeout(() => toast(tr('toast_pdf_check'), 'info', 12000, [
             { label: tr('btn_pdf_yes'), onClick: () => (donateHref && !donationSuggested ? suggestDonation() : toast(tr('toast_pdf_done'), 'success')) },
-            { label: tr('btn_pdf_steps'), onClick: () => openModal('print-tips-modal') }
+            { label: tr('btn_pdf_steps'), onClick: () => openPrintModal({ withTips: true }) }
         ]), 400);
     }
 

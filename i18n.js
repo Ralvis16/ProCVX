@@ -131,6 +131,11 @@
                 <li>En el móvil: pulsa <strong>Compartir</strong> y luego <strong>Guardar en Archivos</strong>.</li>
             </ol>`,
             btn_print_continue: "Abrir impresión",
+            btn_print_anyway: "Imprimir igualmente",
+            print_check_intro: "Antes de imprimir, revisa:",
+            print_check_missing: "Falta: {items}.",
+            print_check_hints_one: "Un dato de tus experiencias o estudios está vacío (en gris en la vista previa). No saldrá en el PDF.",
+            print_check_hints: "{n} datos de tus experiencias o estudios están vacíos (en gris en la vista previa). No saldrán en el PDF.",
             toast_pdf_check: "¿Tienes tu PDF?",
             btn_pdf_yes: "Sí, lo tengo",
             btn_pdf_steps: "Ver los pasos",
@@ -373,6 +378,11 @@
                 <li>On a phone: tap <strong>Share</strong>, then <strong>Save to Files</strong>.</li>
             </ol>`,
             btn_print_continue: "Open print",
+            btn_print_anyway: "Print anyway",
+            print_check_intro: "Before printing, check:",
+            print_check_missing: "Missing: {items}.",
+            print_check_hints_one: "One detail in your jobs or studies is empty (grey in the preview). It will not appear in the PDF.",
+            print_check_hints: "{n} details in your jobs or studies are empty (grey in the preview). They will not appear in the PDF.",
             toast_pdf_check: "Did you get your PDF?",
             btn_pdf_yes: "Yes, I have it",
             btn_pdf_steps: "See the steps",

@@ -245,6 +245,8 @@
             const missing = checks.filter(([, ok]) => !ok).map(([key]) => t[key]);
             const pct = Math.round(((checks.length - missing.length) / checks.length) * 100);
 
+            // Read by the print check: what to review before the PDF
+            $('cv-completeness').dataset.missing = missing.join(', ');
             bar.setAttribute('aria-valuenow', String(pct));
             $('completeness-fill').style.width = pct + '%';
             $('cv-completeness').classList.toggle('is-complete', missing.length === 0);

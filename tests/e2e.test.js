@@ -828,3 +828,15 @@ test('hints for empty fields show on screen but never print', async t => {
     assert.equal(printed, 0, 'no hint text and no empty profile heading in the PDF');
     assert.equal(await page.locator('#preview-fullname').innerText(), 'Lucía Pérez');
 });
+
+test('printing with gaps first shows what to review', async t => {
+    const { page } = await openApp(t);
+    await page.evaluate(() => localStorage.setItem('procvx-print-tips-seen', '1'));
+    await page.click('#btn-start-cv');
+    await page.fill('#input-fullname', 'Lucía Pérez');
+    await page.click('#btn-export-pdf');
+    await page.locator('#print-check').waitFor();
+    assert.match(await page.locator('#print-check-list').innerText(), /correo/);
+    assert.equal(await page.locator('#print-tips-body').isHidden(), true, 'tips already seen');
+    assert.equal(await page.locator('#btn-print-continue').innerText(), 'IMPRIMIR IGUALMENTE');
+});
