@@ -2101,6 +2101,17 @@ button.toast-action:focus-visible {
     }
     .btn-start:hover { background: #fff; border-color: #fff; }
 
+    /* Privacy and autosave, said once, quietly */
+    .save-status {
+        margin-top: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.8rem;
+        color: var(--porcelain-dim);
+    }
+    .save-status svg, .save-status i { width: 14px; height: 14px; flex-shrink: 0; color: var(--ink-green); }
+
     /* Link from a section to the guide that helps fill it */
     .section-guide {
         align-self: flex-start;
