@@ -163,6 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // While the sample CV is on screen, say so and offer a clean start (its 100 % is not the user's)
     function showSampleBanner() {
         const sample = isShowingSample();
+        document.body.classList.toggle('is-sample', sample);
         $('sample-banner').hidden = !sample;
         $('cv-completeness').hidden = sample;
     }
@@ -594,12 +595,34 @@ document.addEventListener('DOMContentLoaded', () => {
     // ----------------------------------------------------
     // Modals (confirm + legal)
     // ----------------------------------------------------
+    // "Más" menu: a disclosure with the rarely used actions; any choice, Escape or a click outside closes it
+    const btnMore = $('btn-more');
+    const moreMenu = $('more-menu');
+    function setMoreOpen(open, { focusButton = false } = {}) {
+        moreMenu.hidden = !open;
+        btnMore.setAttribute('aria-expanded', String(open));
+        if (open) moreMenu.querySelector('button')?.focus();
+        else if (focusButton) btnMore.focus();
+    }
+    btnMore.addEventListener('click', e => {
+        e.stopPropagation();
+        setMoreOpen(moreMenu.hidden);
+    });
+    moreMenu.addEventListener('click', e => { if (e.target.closest('button')) setMoreOpen(false); });
+    moreMenu.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { e.stopPropagation(); setMoreOpen(false, { focusButton: true }); }
+    });
+    document.addEventListener('click', e => {
+        if (!moreMenu.hidden && !e.target.closest('#more-menu-container')) setMoreOpen(false);
+    });
+
     let lastFocusedBeforeModal = null;
 
     function openModal(modalId) {
         const modal = $(modalId);
         if (!modal) return;
-        lastFocusedBeforeModal = document.activeElement;
+        // An item of the "Más" menu is hidden once the menu closes: return focus to its button
+        lastFocusedBeforeModal = document.activeElement?.closest('#more-menu') ? $('btn-more') : document.activeElement;
         modal.inert = false;
         modal.classList.add('active');
         createIcons(modal);

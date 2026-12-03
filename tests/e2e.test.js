@@ -151,14 +151,16 @@ test('user text is rendered as text, never as HTML', async t => {
 
 test('clear asks for confirmation in an accessible dialog and stays empty after reload', async t => {
     const { page } = await openApp(t);
+    await page.click('#btn-more');
     await page.click('#btn-clear-data');
     const dialog = page.locator('#confirm-modal [role="alertdialog"]');
     await dialog.waitFor({ state: 'visible' });
     assert.equal(await page.evaluate(() => document.activeElement.id), 'modal-btn-cancel');
     await page.keyboard.press('Escape');
     await modalIsClosed(page, 'confirm-modal');
-    assert.equal(await page.evaluate(() => document.activeElement.id), 'btn-clear-data', 'focus restored');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'btn-more', 'focus restored to the menu button');
 
+    await page.click('#btn-more');
     await page.click('#btn-clear-data');
     await page.click('#modal-btn-confirm');
     await page.locator('.toast').first().waitFor();
@@ -184,6 +186,7 @@ test('replacing or deleting work can be undone (sample, clear, import, item remo
     await page.fill('#input-fullname', 'Ana López');
 
     // "Ejemplo" over the user's own CV
+    await page.click('#btn-more');
     await page.click('#btn-sample-data');
     assert.equal(await page.inputValue('#input-fullname'), 'Alex Torto Ramos');
     await undo();
@@ -191,6 +194,7 @@ test('replacing or deleting work can be undone (sample, clear, import, item remo
     assert.equal((await storedState(page)).fullname, 'Ana López', 'the restored CV is saved');
 
     // Clear: the dialog offers a copy, and the result can be undone
+    await page.click('#btn-more');
     await page.click('#btn-clear-data');
     const [download] = await Promise.all([page.waitForEvent('download'), page.click('#modal-btn-backup')]);
     assert.equal(download.suggestedFilename(), 'Ana_López_ProCVX.json');
@@ -241,6 +245,7 @@ test('importing a file that is not a ProCVX CV explains what to choose instead',
 
 test('an added but empty item leaves no lone section heading in the preview', async t => {
     const { page } = await openApp(t);
+    await page.click('#btn-more');
     await page.click('#btn-clear-data');
     await page.click('#modal-btn-confirm');
     await modalIsClosed(page, 'confirm-modal');
@@ -449,6 +454,7 @@ test('mobile: editor/preview switch and a scaled A4 preview without horizontal s
 
 test('certifications and volunteering can be added, rendered, toggled and saved', async t => {
     const { page } = await openApp(t);
+    await page.click('#btn-more');
     await page.click('#btn-clear-data');
     await page.click('#modal-btn-confirm');
     assert.equal(await page.locator('#cv-section-certifications').isHidden(), true);

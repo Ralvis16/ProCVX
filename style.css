@@ -1651,14 +1651,6 @@ body.template-classic .cv-main-col {
         display: none;
     }
 
-    .action-buttons .btn-secondary span {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
-    }
 }
 
 .selected-text {
@@ -2431,21 +2423,20 @@ button.toast-action:focus-visible {
         white-space: nowrap;
     }
     .dropdown-header { padding: 0.4rem 0.5rem; }
-    /* Secondary actions: icon over a short label, four across; PDF below, full width */
+    /* Guardar copia and Más side by side; PDF below, full width; everything 44 px */
     .action-buttons {
         width: 100%;
-        grid-template-columns: repeat(4, 1fr) !important;
-        gap: 0.4rem;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 0.5rem;
     }
-    .action-buttons .btn-secondary {
-        flex-direction: column;
-        gap: 0.2rem;
-        padding: 0.45rem 0.25rem 0.35rem;
-        min-height: 52px;
-        font-size: 0.62rem;
-        letter-spacing: 0.06em;
+    .action-buttons > .btn,
+    .more-menu > .btn {
+        min-height: 44px;
+        font-size: 0.75rem;
     }
-    .action-buttons .btn:last-child { grid-column: 1 / -1; }
+    .dropdown-header { min-height: 44px; }
+    .btn-start,
+    .btn-sm { min-height: 44px; }
     .editor-scroller { padding: 1.25rem 1rem !important; }
     .editor-header-sticky { margin-bottom: 1rem; }
     .editor-header-sticky h2 { font-size: 1.25rem; }
@@ -2574,3 +2565,62 @@ button.toast-action:focus-visible {
     .print-check ul { margin: 0; padding-left: 1.1rem; color: var(--porcelain); }
     .print-check li + li { margin-top: 0.25rem; }
 }
+
+/* "Más": rarely used actions (open a copy, sample, clear) behind one button */
+.more-menu { position: relative; }
+.more-menu-list {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.4rem);
+    z-index: 60;
+    min-width: 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+.more-menu-list[hidden] { display: none; }
+.action-buttons .more-menu-list .btn {
+    width: 100%;
+    justify-content: flex-start;
+    text-align: left;
+    min-height: 44px;
+    border-color: transparent;
+    background: none;
+}
+@media screen {
+    .more-menu-list {
+        background-color: var(--night-850);
+        border: 1px solid var(--night-600);
+        border-radius: var(--ui-radius);
+        box-shadow: 0 12px 28px rgba(2, 4, 14, 0.55);
+        padding: 0.35rem;
+    }
+    .action-buttons .more-menu-list .btn:hover { background-color: var(--night-700); }
+    .more-menu-list .btn.danger { color: #ff8a92; }
+    #btn-more[aria-expanded="true"] { border-color: var(--porcelain-dim); }
+    /* While the sample shows, "Empezar mi CV" is the main action; the PDF steps back */
+    body.is-sample #btn-export-pdf {
+        background: none;
+        border-color: var(--night-600);
+        color: var(--porcelain);
+    }
+    body.is-sample #btn-export-pdf:hover { border-color: var(--porcelain-dim); background-color: var(--night-800); }
+    body.is-sample .btn-start {
+        background: var(--ink-scarlet);
+        border-color: var(--ink-scarlet);
+        color: #fff;
+    }
+    body.is-sample .btn-start:hover { background: var(--ink-scarlet-hover); }
+    .btn-close-modal { min-width: 44px; min-height: 44px; }
+}
+@media screen and (max-width: 1024px) {
+    /* Touch screens: 44 px targets in the header and the start button */
+    .action-buttons > .btn,
+    .more-menu > .btn,
+    .dropdown-header,
+    .btn-start { min-height: 44px; }
+    .more-menu > .btn { width: 100%; }
+    .more-menu-list { left: 0; right: 0; }
+}
+/* The open menu sits above the pinned Editar / Vista previa tabs */
+.app-header:has(#more-menu:not([hidden])) { position: relative; z-index: 200; }
