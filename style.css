@@ -2509,3 +2509,39 @@ button.toast-action:focus-visible {
     .modal-box,
     .btn { transition: none; }
 }
+
+/* Polish: hidden-section tag, photo picker */
+@media screen {
+    .accordion-trigger .station-tag { display: none; }
+    .accordion-item.section-disabled .accordion-trigger .station-tag {
+        display: inline-block;
+        margin-right: auto;
+        padding: 0.15rem 0.45rem 0;
+        border: 1px dashed var(--night-600);
+        border-radius: var(--ui-radius);
+        color: var(--porcelain-faint);
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+    /* The tag sits right after the title; the controls keep their reserved space */
+    .accordion-item.section-disabled:has(> .accordion-tools) .accordion-title {
+        flex: 0 1 auto;
+        margin-right: 0;
+    }
+    .accordion-item.section-disabled:has(> .accordion-tools) .accordion-trigger .station-tag + * {
+        margin-left: 110px;
+    }
+    @media (max-width: 640px) {
+        .accordion-item.section-disabled .accordion-trigger .station-tag { display: none; }
+        .accordion-item.section-disabled:has(> .accordion-tools) .accordion-title { flex: 1; margin-right: 96px; }
+        .accordion-item.section-disabled:has(> .accordion-tools) .accordion-trigger .station-tag + * { margin-left: 0; }
+    }
+    .photo-pick { cursor: pointer; }
+    #input-photo:focus-visible + .photo-pick {
+        outline: 2px solid var(--ink-cobalt);
+        outline-offset: 2px;
+    }
+}

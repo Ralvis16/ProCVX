@@ -697,6 +697,7 @@ test('first visit: the sample is labelled and "Empezar mi CV" starts clean with 
     assert.equal(await page.evaluate(() => document.activeElement.id), 'input-fullname');
     assert.equal(await page.locator('#sample-banner').isHidden(), true);
     assert.equal(await page.locator('#cv-completeness').isVisible(), true);
+    assert.ok(await page.evaluate(() => document.body.classList.contains('template-minimal')), 'a new CV starts on the ATS template');
     await page.locator('.toast button.toast-action').last().click();
     await page.locator('#sample-banner').waitFor();
     assert.notEqual(await page.inputValue('#input-fullname'), '');
@@ -793,4 +794,22 @@ test('Content-Security-Policy from _headers: the whole app and the guides work w
     await page.locator('h1').waitFor();
     assert.deepEqual(await page.evaluate(() => window.__cspViolations), [], 'no CSP violations in the guides');
     assert.deepEqual(consoleErrors, [], 'no console errors');
+});
+
+test('duplicating an item copies its values below it, with its own ids', async t => {
+    const { page } = await openApp(t);
+    await page.locator('#experience-list .dynamic-item').first().waitFor({ state: 'attached' });
+    const before = await page.locator('#experience-list .dynamic-item').count();
+    await page.evaluate(() => document.querySelector('#experience-list .btn-duplicate-item').click());
+    const items = page.locator('#experience-list .dynamic-item');
+    assert.equal(await items.count(), before + 1);
+    const [first, copy] = await items.evaluateAll(list => list.slice(0, 2).map(i => ({
+        id: i.id, role: i.querySelector('.exp-role').value, desc: i.querySelector('.exp-desc').value,
+        labelFor: i.querySelector('label').htmlFor
+    })));
+    assert.notEqual(copy.id, first.id);
+    assert.equal(copy.role, first.role);
+    assert.equal(copy.desc, first.desc);
+    assert.ok(copy.labelFor.startsWith(copy.id + '-'));
+    assert.equal(await page.locator('#preview-experience .cv-item-title').count(), before + 1);
 });

@@ -32,9 +32,9 @@
     
     <!-- Idioma Dinámico: Definido en Javascript -->
     <!-- Fuentes y librerías alojadas en el propio sitio. Única petición externa: Cloudflare Web Analytics (sin cookies), al final del body -->
-    <link rel="stylesheet" href="fonts/fonts.css?v=37">
+    <link rel="stylesheet" href="fonts/fonts.css?v=38">
 
-    <link rel="stylesheet" href="style.css?v=37">
+    <link rel="stylesheet" href="style.css?v=38">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -200,7 +200,8 @@
                                     <div class="form-group form-group-full">
                                         <label for="input-photo" data-i18n="lbl_photo">Fotografía de Perfil (Opcional)</label>
                                         <div class="photo-row">
-                                            <input type="file" id="input-photo" accept="image/*">
+                                            <input type="file" id="input-photo" class="visually-hidden" accept="image/*">
+                                            <label for="input-photo" class="btn btn-secondary btn-sm photo-pick"><i data-lucide="image-plus"></i> <span data-i18n="btn_choose_photo">Elegir foto</span></label>
                                             <button type="button" id="btn-remove-photo" class="btn btn-secondary danger btn-icon-only" hidden data-i18n-title="tt_remove_photo" data-i18n-aria="tt_remove_photo" title="Eliminar Foto" aria-label="Eliminar Foto"><i data-lucide="trash-2"></i></button>
                                         </div>
                                     </div>
@@ -244,7 +245,7 @@
                         <div class="accordion-item" data-fixed="true">
                             <details class="accordion-details">
                                 <summary class="accordion-trigger">
-                                    <span class="accordion-title"><i data-lucide="file-text"></i> <span data-i18n="sec_profile">Perfil Profesional</span></span>
+                                    <span class="accordion-title"><i data-lucide="file-text"></i> <span data-i18n="sec_profile">Perfil Profesional</span></span><span class="station-tag" data-i18n="tag_hidden">Oculta</span>
                                     <i data-lucide="chevron-down" class="chevron"></i>
                                 </summary>
                                 <div class="accordion-content">
@@ -266,7 +267,7 @@
                         <div class="accordion-item">
                             <details class="accordion-details">
                                 <summary class="accordion-trigger">
-                                    <span class="accordion-title"><i data-lucide="briefcase"></i> <span data-i18n="sec_experience">Experiencia Laboral</span></span>
+                                    <span class="accordion-title"><i data-lucide="briefcase"></i> <span data-i18n="sec_experience">Experiencia Laboral</span></span><span class="station-tag" data-i18n="tag_hidden">Oculta</span>
                                     <i data-lucide="chevron-down" class="chevron"></i>
                                 </summary>
                                 <div class="accordion-content">
@@ -295,7 +296,7 @@
                         <div class="accordion-item">
                             <details class="accordion-details">
                                 <summary class="accordion-trigger">
-                                    <span class="accordion-title"><i data-lucide="folder-git-2"></i> <span data-i18n="sec_projects">Proyectos</span></span>
+                                    <span class="accordion-title"><i data-lucide="folder-git-2"></i> <span data-i18n="sec_projects">Proyectos</span></span><span class="station-tag" data-i18n="tag_hidden">Oculta</span>
                                     <i data-lucide="chevron-down" class="chevron"></i>
                                 </summary>
                                 <div class="accordion-content">
@@ -323,7 +324,7 @@
                         <div class="accordion-item">
                             <details class="accordion-details">
                                 <summary class="accordion-trigger">
-                                    <span class="accordion-title"><i data-lucide="heart-handshake"></i> <span data-i18n="sec_volunteer">Voluntariado</span></span>
+                                    <span class="accordion-title"><i data-lucide="heart-handshake"></i> <span data-i18n="sec_volunteer">Voluntariado</span></span><span class="station-tag" data-i18n="tag_hidden">Oculta</span>
                                     <i data-lucide="chevron-down" class="chevron"></i>
                                 </summary>
                                 <div class="accordion-content">
@@ -351,7 +352,7 @@
                         <div class="accordion-item">
                             <details class="accordion-details">
                                 <summary class="accordion-trigger">
-                                    <span class="accordion-title"><i data-lucide="graduation-cap"></i> <span data-i18n="sec_education">Formación</span></span>
+                                    <span class="accordion-title"><i data-lucide="graduation-cap"></i> <span data-i18n="sec_education">Formación</span></span><span class="station-tag" data-i18n="tag_hidden">Oculta</span>
                                     <i data-lucide="chevron-down" class="chevron"></i>
                                 </summary>
                                 <div class="accordion-content">
@@ -379,7 +380,7 @@
                         <div class="accordion-item">
                             <details class="accordion-details">
                                 <summary class="accordion-trigger">
-                                    <span class="accordion-title"><i data-lucide="award"></i> <span data-i18n="sec_certifications">Certificaciones</span></span>
+                                    <span class="accordion-title"><i data-lucide="award"></i> <span data-i18n="sec_certifications">Certificaciones</span></span><span class="station-tag" data-i18n="tag_hidden">Oculta</span>
                                     <i data-lucide="chevron-down" class="chevron"></i>
                                 </summary>
                                 <div class="accordion-content">
@@ -407,7 +408,7 @@
                         <div class="accordion-item">
                             <details class="accordion-details">
                                 <summary class="accordion-trigger">
-                                    <span class="accordion-title"><i data-lucide="star"></i> <span data-i18n="sec_softskills">Habilidades</span></span>
+                                    <span class="accordion-title"><i data-lucide="star"></i> <span data-i18n="sec_softskills">Habilidades</span></span><span class="station-tag" data-i18n="tag_hidden">Oculta</span>
                                     <i data-lucide="chevron-down" class="chevron"></i>
                                 </summary>
                                 <div class="accordion-content">
@@ -433,7 +434,7 @@
                         <div class="accordion-item">
                             <details class="accordion-details">
                                 <summary class="accordion-trigger">
-                                    <span class="accordion-title"><i data-lucide="terminal"></i> <span data-i18n="sec_tech">Herramientas</span></span>
+                                    <span class="accordion-title"><i data-lucide="terminal"></i> <span data-i18n="sec_tech">Herramientas</span></span><span class="station-tag" data-i18n="tag_hidden">Oculta</span>
                                     <i data-lucide="chevron-down" class="chevron"></i>
                                 </summary>
                                 <div class="accordion-content">
@@ -458,7 +459,7 @@
                         <div class="accordion-item">
                             <details class="accordion-details">
                                 <summary class="accordion-trigger">
-                                    <span class="accordion-title"><i data-lucide="languages"></i> <span data-i18n="sec_languages">Idiomas</span></span>
+                                    <span class="accordion-title"><i data-lucide="languages"></i> <span data-i18n="sec_languages">Idiomas</span></span><span class="station-tag" data-i18n="tag_hidden">Oculta</span>
                                     <i data-lucide="chevron-down" class="chevron"></i>
                                 </summary>
                                 <div class="accordion-content">
@@ -483,25 +484,25 @@
                         </div>
 
                     </div>
+                    <!-- Footer / Copyright -->
+                    <footer class="app-footer no-print">
+                        <div class="footer-content">
+                            <p>&copy; 2026 Raniell Alvis · ProCVX</p>
+                            <div class="legal-links">
+                                <button type="button" class="link-button" data-open-modal="modal-aviso-legal" data-i18n="footer_legal">Aviso Legal</button>
+                                <button type="button" class="link-button" data-open-modal="modal-privacidad" data-i18n="footer_privacy">Política de Privacidad</button>
+                                <button type="button" class="link-button" data-open-modal="modal-storage" data-i18n="footer_storage">Almacenamiento Local</button>
+                            </div>
+                            <div class="footer-extra">
+                                <a href="guias/" data-i18n="footer_guides" data-i18n-href="footer_guides_href">Guías para hacer tu CV</a>
+                                <a id="donate-link" class="donate-link" href="#" target="_blank" rel="noopener" hidden>
+                                    <i data-lucide="coffee"></i> <span data-i18n="footer_donate">Apoya ProCVX</span>
+                                </a>
+                            </div>
+                        </div>
+                    </footer>
                 </div>
 
-                <!-- Footer / Copyright -->
-                <footer class="app-footer no-print">
-                    <div class="footer-content">
-                        <p>&copy; 2026 Raniell Alvis · ProCVX</p>
-                        <div class="legal-links">
-                            <button type="button" class="link-button" data-open-modal="modal-aviso-legal" data-i18n="footer_legal">Aviso Legal</button>
-                            <button type="button" class="link-button" data-open-modal="modal-privacidad" data-i18n="footer_privacy">Política de Privacidad</button>
-                            <button type="button" class="link-button" data-open-modal="modal-storage" data-i18n="footer_storage">Almacenamiento Local</button>
-                        </div>
-                        <div class="footer-extra">
-                            <a href="guias/" data-i18n="footer_guides" data-i18n-href="footer_guides_href">Guías para hacer tu CV</a>
-                            <a id="donate-link" class="donate-link" href="#" target="_blank" rel="noopener" hidden>
-                                <i data-lucide="coffee"></i> <span data-i18n="footer_donate">Apoya ProCVX</span>
-                            </a>
-                        </div>
-                    </div>
-                </footer>
             </section>
 
             <!-- Right Side: Live A4 PDF Preview -->
@@ -714,18 +715,18 @@
     <div class="toast-region no-print" id="toast-region" role="status" aria-live="polite"></div>
 
     <!-- Scripts: defer = the page is painted first, scripts run in order once the HTML is parsed -->
-    <script defer src="vendor/icons.js?v=37"></script>
+    <script defer src="vendor/icons.js?v=38"></script>
     <script defer src="vendor/Sortable.min.js"></script>
-    <script defer src="config.js?v=37"></script>
-    <script defer src="storage.js?v=37"></script>
-    <script defer src="utils.js?v=37"></script>
-    <script defer src="ui.js?v=37"></script>
-    <script defer src="i18n.js?v=37"></script>
-    <script defer src="sample-data.js?v=37"></script>
-    <script defer src="forms.js?v=37"></script>
-    <script defer src="render.js?v=37"></script>
-    <script defer src="sections.js?v=37"></script>
-    <script defer src="script.js?v=37"></script>
+    <script defer src="config.js?v=38"></script>
+    <script defer src="storage.js?v=38"></script>
+    <script defer src="utils.js?v=38"></script>
+    <script defer src="ui.js?v=38"></script>
+    <script defer src="i18n.js?v=38"></script>
+    <script defer src="sample-data.js?v=38"></script>
+    <script defer src="forms.js?v=38"></script>
+    <script defer src="render.js?v=38"></script>
+    <script defer src="sections.js?v=38"></script>
+    <script defer src="script.js?v=38"></script>
     <!-- Cloudflare Web Analytics (cookieless). Its host is allowed in the CSP of _headers -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2322de99ae1841678ec6ea683b10c55a"}'></script>
     

@@ -191,6 +191,7 @@ document.addEventListener('DOMContentLoaded', () => {
             section.querySelectorAll('.dynamic-item').forEach((item, index) => {
                 const name = item.querySelector('input[type="text"]')?.value.trim() || `${sectionName} ${index + 1}`;
                 item.querySelector('.btn-remove-item')?.setAttribute('aria-label', label('tt_remove_item', name));
+                item.querySelector('.btn-duplicate-item')?.setAttribute('aria-label', label('tt_duplicate_item', name));
                 item.querySelector('.btn-move-up')?.setAttribute('aria-label', label('tt_up', name));
                 item.querySelector('.btn-move-down')?.setAttribute('aria-label', label('tt_down', name));
             });
@@ -641,6 +642,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const before = takeSnapshot();
         resetSectionOrderToDefault();
         applyState({});
+        // A new CV starts on the one-column template that applicant tracking systems read best
+        applyTemplate('minimal');
         saveNow();
         offerUndo(before, tr('toast_started'));
         const personal = document.querySelector('.editor-accordion .accordion-item details');
@@ -707,15 +710,21 @@ document.addEventListener('DOMContentLoaded', () => {
     // ----------------------------------------------------
     // Export PDF (browser print)
     // ----------------------------------------------------
-    function printCv() {
+    // The browser uses the page title as the default PDF file name. Set it on beforeprint,
+    // so Ctrl+P / Cmd+P gives the same name as the button.
+    let titleBeforePrint = null;
+    window.addEventListener('beforeprint', () => {
         saveNow();
-        const originalTitle = document.title;
-        // The browser uses the page title as the default PDF file name
+        if (titleBeforePrint === null) titleBeforePrint = document.title;
         document.title = `${getFileBaseName('Curriculum')}_ProCVX`;
-        window.addEventListener('afterprint', () => {
-            document.title = originalTitle;
-            askAboutPdf();
-        }, { once: true });
+    });
+    window.addEventListener('afterprint', () => {
+        if (titleBeforePrint !== null) document.title = titleBeforePrint;
+        titleBeforePrint = null;
+    });
+
+    function printCv() {
+        window.addEventListener('afterprint', askAboutPdf, { once: true });
         window.print();
     }
 

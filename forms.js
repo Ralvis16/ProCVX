@@ -30,6 +30,7 @@
                 <div class="item-controls">
                     <button type="button" class="btn-item-control btn-move-up" data-i18n-title="tt_up" data-i18n-aria="tt_up" title="Subir" aria-label="Subir"><i data-lucide="arrow-up"></i></button>
                     <button type="button" class="btn-item-control btn-move-down" data-i18n-title="tt_down" data-i18n-aria="tt_down" title="Bajar" aria-label="Bajar"><i data-lucide="arrow-down"></i></button>
+                    <button type="button" class="btn-item-control btn-duplicate-item" data-i18n-title="tt_duplicate_item" data-i18n-aria="tt_duplicate_item" title="Duplicar" aria-label="Duplicar"><i data-lucide="copy"></i></button>
                     <button type="button" class="btn-item-control btn-remove-item" data-i18n-title="tt_remove_item" data-i18n-aria="tt_remove_item" title="Eliminar" aria-label="Eliminar"><i data-lucide="x"></i></button>
                 </div>
                 ${innerHtml}
@@ -68,6 +69,26 @@
                     hooks.onChange();
                     hooks.afterItemRemove?.(undo);
                 }, 150);
+            });
+
+            // Duplicate: a copy right below, with its own ids and the same values
+            item.querySelector('.btn-duplicate-item')?.addEventListener('click', () => {
+                const newId = nextId(item.id.replace(/-\d+$/, ''));
+                const copy = item.cloneNode(true);
+                const rename = value => value.replace(`${item.id}-`, `${newId}-`);
+                copy.id = newId;
+                copy.querySelectorAll('[id]').forEach(el => { el.id = rename(el.id); });
+                copy.querySelectorAll('label[for]').forEach(el => { el.htmlFor = rename(el.htmlFor); });
+                const source = item.querySelectorAll('input, textarea, select');
+                copy.querySelectorAll('input, textarea, select').forEach((el, i) => {
+                    if (el.type === 'checkbox') el.checked = source[i].checked;
+                    else el.value = source[i].value;
+                });
+                item.after(copy);
+                setupItemListeners(newId);
+                hooks.onItemsAdded();
+                hooks.onChange();
+                copy.querySelector('input, textarea')?.focus();
             });
 
             item.querySelector('.btn-move-up')?.addEventListener('click', () => {
