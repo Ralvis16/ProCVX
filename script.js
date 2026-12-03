@@ -530,7 +530,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Undo: actions that replace or delete the user's work keep a copy of the CV just before,
     // and offer "Undo" in a toast for a few seconds.
     // ----------------------------------------------------
-    const UNDO_TOAST_MS = 8000;
+    const UNDO_TOAST_MS = 12000;
 
     function takeSnapshot() {
         return { state: collectState(), order: sections.getOrder() };

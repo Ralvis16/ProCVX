@@ -2624,3 +2624,15 @@ button.toast-action:focus-visible {
 }
 /* The open menu sits above the pinned Editar / Vista previa tabs */
 .app-header:has(#more-menu:not([hidden])) { position: relative; z-index: 200; }
+
+@media screen {
+    /* Links inside the legal texts follow the UI link colour (the browser default blue is unreadable here) */
+    .legal-body a { color: var(--ink-cobalt); }
+    .legal-body a:hover { color: #a9c0ff; }
+    /* A hidden section's title may wrap so the "Oculta" tag never cuts it */
+    .accordion-item.section-disabled .accordion-title > span { white-space: normal; }
+}
+@media screen and (min-width: 641px) {
+    /* Clear dialog: its three buttons fit on one row */
+    #confirm-modal .modal-box { width: 580px; max-width: calc(100vw - 2rem); }
+}

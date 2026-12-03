@@ -57,8 +57,29 @@
             el.classList.remove('visible');
             global.setTimeout(() => el.remove(), 250);
         };
-        global.setTimeout(remove, type === 'error' ? Math.max(duration, 6000) : duration);
-        el.addEventListener('click', remove);
+        // The countdown pauses while the pointer or the keyboard focus is on the toast,
+        // so there is time to read it and reach its buttons
+        let remaining = type === 'error' ? Math.max(duration, 6000) : duration;
+        let startedAt = 0;
+        let timer = null;
+        const resume = () => {
+            if (timer !== null) return;
+            startedAt = Date.now();
+            timer = global.setTimeout(remove, remaining);
+        };
+        const pause = () => {
+            if (timer === null) return;
+            global.clearTimeout(timer);
+            timer = null;
+            remaining = Math.max(1500, remaining - (Date.now() - startedAt));
+        };
+        el.addEventListener('mouseenter', pause);
+        el.addEventListener('mouseleave', resume);
+        el.addEventListener('focusin', pause);
+        el.addEventListener('focusout', resume);
+        resume();
+        // A plain message closes on click; one with actions only through its buttons or the timer
+        if (actions.length === 0) el.addEventListener('click', remove);
     }
 
     global.ProCVXUI = Object.freeze({ createIcons, toast });
