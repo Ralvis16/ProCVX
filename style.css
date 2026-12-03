@@ -1264,6 +1264,10 @@ body.template-minimal .cv-header-content {
 body.template-minimal .cv-header-left {
     padding-right: 0;
 }
+/* One column has the full width: keep the name on one line (the forced break is for two-column headers) */
+body.template-minimal .cv-header-left .cv-name {
+    white-space: normal;
+}
 body.template-minimal .cv-header-right {
     justify-content: center;
     margin-top: 10px;
