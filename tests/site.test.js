@@ -86,7 +86,7 @@ test('hreflang alternates are listed in the sitemap and link back to each other'
         assert.ok(Object.values(alternates).includes(self), `${file}: lists itself`);
         for (const [code, url] of Object.entries(alternates)) {
             assert.ok(sitemapUrls.includes(url), `${file}: ${code} alternate ${url} is in the sitemap`);
-            assert.ok(read(urlToFile(url)).includes(`hreflang="${code === 'x-default' ? 'x-default' : code}" href="${url}"`));
+            assert.ok(read(urlToFile(url)).includes(`hreflang="${code}" href="${url}"`));
             assert.ok(read(urlToFile(url)).includes(`href="${self}"`), `${url} links back to ${self}`);
         }
     }

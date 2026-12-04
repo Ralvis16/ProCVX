@@ -1,6 +1,6 @@
 // ProCVX - Service worker: lets the app work offline.
 // Only the app's own static files are cached; the user's CV data lives in localStorage, never here.
-const CACHE_NAME = 'procvx-v48';
+const CACHE_NAME = 'procvx-v49';
 
 const APP_SHELL = [
     './',
@@ -68,27 +68,47 @@ self.addEventListener('activate', event => {
     );
 });
 
-// Network first (always the latest version when online), cache as fallback when offline.
+// Network first (always the latest version when online), cache as fallback when offline,
+// when the network is too slow (a phone with signal but no data) or when the server fails.
 // Hosts like Cloudflare Pages redirect /index.html to /, so the page is cached as './' only.
 // ignoreSearch lets "style.css?v=18" be served from the cached "style.css".
+const NETWORK_TIMEOUT_MS = 3000;
+
+async function fromCache(request) {
+    const cached = await caches.match(request, { ignoreSearch: true });
+    if (cached) return cached;
+    if (request.mode === 'navigate') return caches.match('./');
+    return undefined;
+}
+
 self.addEventListener('fetch', event => {
     const { request } = event;
     if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
 
-    event.respondWith(
-        fetch(request)
-            .then(response => {
-                if (response.ok && response.type === 'basic') {
-                    const copy = response.clone();
-                    caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
-                }
-                return response;
-            })
-            .catch(async () => {
-                const cached = await caches.match(request, { ignoreSearch: true });
-                if (cached) return cached;
-                if (request.mode === 'navigate') return caches.match('./');
-                return Response.error();
-            })
-    );
+    const network = fetch(request).then(response => {
+        if (response.ok && response.type === 'basic') {
+            const copy = response.clone();
+            event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.put(request, copy)));
+        }
+        return response;
+    });
+    // Keeps the worker alive until the network answer is cached, even after a cached reply
+    event.waitUntil(network.catch(() => {}));
+
+    event.respondWith((async () => {
+        let timer;
+        const slow = new Promise(resolve => { timer = setTimeout(resolve, NETWORK_TIMEOUT_MS); });
+        try {
+            const response = await Promise.race([network, slow.then(() => null)]);
+            if (response && response.status < 500) return response;
+            // Too slow or a server error: a cached copy if there is one, otherwise keep waiting
+            const cached = await fromCache(request);
+            if (cached) return cached;
+            return response || await network;
+        } catch {
+            return (await fromCache(request)) || Response.error();
+        } finally {
+            clearTimeout(timer);
+        }
+    })());
 });

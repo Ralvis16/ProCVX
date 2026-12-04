@@ -39,5 +39,11 @@ jobs:
       - name: Install Chromium for Playwright
         run: npx playwright install --with-deps chromium
 
+      - name: Generated files are up to date (guides, sitemap, icons)
+        run: |
+          python3 tools/build-guides.py
+          node tools/build-icons.js
+          git diff --exit-code -- guias en sitemap.xml vendor/icons.js
+
       - name: Run tests
         run: npm test

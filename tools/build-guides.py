@@ -214,13 +214,13 @@ def build():
         pair = {'es': f"{es_base}{g['es']}/", 'en': f"{en_base}{g['slug']}/"}
         counterparts_es[g['es']] = counterparts_en[g['slug']] = pair
 
-    urls = [(SITE, PUBLISHED)]
+    urls = [(SITE, None)]  # the app changes with every release: no lastmod
     urls += build_language('es', GUIDES, counterparts_es)
     urls += build_language('en', GUIDES_EN, counterparts_en)
 
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    sitemap += [f'  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>' for u, d in urls]
+    sitemap += [f'  <url><loc>{u}</loc>' + (f'<lastmod>{d}</lastmod>' if d else '') + '</url>' for u, d in urls]
     sitemap.append('</urlset>')
     (ROOT / 'sitemap.xml').write_text('\n'.join(sitemap) + '\n', encoding='utf-8')
     print(f'Built {len(GUIDES)} Spanish + {len(GUIDES_EN)} English guides and their hubs, '

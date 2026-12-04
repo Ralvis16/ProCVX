@@ -74,7 +74,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function updateLanguage(lang) {
         const t = getTranslations(lang);
-        if (!t) return;
 
         document.documentElement.lang = lang;
 
@@ -132,8 +131,7 @@ document.addEventListener('DOMContentLoaded', () => {
             createIcons();
             updateLanguage(getCurrentLanguage());
         },
-        beforeItemRemove: () => takeSnapshot(),
-        afterItemRemove: snapshot => offerUndo(snapshot, tr('toast_item_removed'))
+        onItemRemoved: restore => offerUndo(() => { restore(); saveNow(); }, tr('toast_item_removed'))
     });
 
     const renderer = window.ProCVXRender.create({ getTranslations: () => getTranslations() });
@@ -483,7 +481,11 @@ document.addEventListener('DOMContentLoaded', () => {
         state = state && typeof state === 'object' && !Array.isArray(state) ? state : {};
         const t = getTranslations();
         const str = value => (typeof value === 'string' || typeof value === 'number') ? String(value) : '';
-        const validItems = list => Array.isArray(list) ? list.filter(item => item && typeof item === 'object') : [];
+        // Each item of an imported list: an object whose fields are all text
+        const validItems = list => Array.isArray(list)
+            ? list.filter(item => item && typeof item === 'object' && !Array.isArray(item))
+                .map(item => Object.fromEntries(Object.entries(item).map(([key, value]) => [key, str(value)])))
+            : [];
 
         inputFullname.value = str(state.fullname);
         inputTitle.value = str(state.title);
@@ -555,12 +557,14 @@ document.addEventListener('DOMContentLoaded', () => {
         saveNow();
     }
 
-    function offerUndo(snapshot, message, type = 'info') {
+    // undo: a snapshot from takeSnapshot(), or a function that undoes the change itself
+    function offerUndo(undo, message, type = 'info') {
         toast(message, type, UNDO_TOAST_MS, {
             undo: true,
             label: tr('btn_undo'),
             onClick: () => {
-                restoreSnapshot(snapshot);
+                if (typeof undo === 'function') undo();
+                else restoreSnapshot(undo);
                 toast(tr('toast_restored'), 'success');
             }
         });
@@ -980,7 +984,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (state && typeof state === 'object' && !Array.isArray(state)) {
             applyState(state);
         } else {
-            // First visit (or unreadable data): show the sample so the preview isn't empty
+            // First visit (or unreadable data): show the sample so the preview isn't empty.
+            // Unreadable data is kept aside first, so the sample never destroys it.
+            if (stored.state) writeStorage(STORAGE_KEYS.state + '-unreadable', stored.state);
             loadSample();
         }
         createIcons();

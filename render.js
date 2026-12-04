@@ -219,6 +219,7 @@
                 row.append(strong, ' ' + (t[LEVEL_LABEL_KEYS[level]] || level));
                 container.appendChild(row);
             });
+            // 'block', not 'flex' like the other sections: the flex gap would push the sample CV to a second page
             $('cv-section-languages').style.display = named.length === 0 ? 'none' : 'block';
         }
 

@@ -67,7 +67,7 @@ async function startServer(t) {
     const root = path.join(__dirname, '..');
     const headerRules = readHeadersFile();
     const headersFor = urlPath => Object.fromEntries(headerRules
-        .filter(r => r.path === '/*' || r.path === urlPath)
+        .filter(r => r.path.endsWith('*') ? urlPath.startsWith(r.path.slice(0, -1)) : r.path === urlPath)
         .flatMap(r => r.headers));
     const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml',
         '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
@@ -94,6 +94,20 @@ async function startServer(t) {
     await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
     t.after(() => server.close());
     return `http://127.0.0.1:${server.address().port}/`;
+}
+
+// Page in a fresh context for the http tests; fails the test on JS errors or 4xx/5xx responses
+async function openHttpPage(t, contextOptions = {}) {
+    const context = await browser.newContext(contextOptions);
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    page.on('response', r => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
+    t.after(async () => {
+        await context.close();
+        assert.deepEqual(errors, [], 'no JS errors or failed requests');
+    });
+    return { page, context };
 }
 
 const storedState = page => page.evaluate(key => JSON.parse(localStorage.getItem(key)), STATE_KEY);
@@ -169,7 +183,7 @@ test('clear asks for confirmation in an accessible dialog and stays empty after 
     assert.match(await page.locator('#completeness-text').innerText(), /Falta: nombre/);
 
     await page.reload();
-    await page.waitForTimeout(200);
+    await page.waitForFunction(() => document.getElementById('completeness-text').textContent !== '');
     assert.equal(await page.inputValue('#input-fullname'), '', 'cleared CV is not replaced by the sample');
 });
 
@@ -561,11 +575,7 @@ test('data saved by previous versions still loads (backwards compatibility)', as
 test('offline: once visited over http, the app reloads and works without network', async t => {
     const url = await startServer(t);
 
-    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
-    t.after(() => context.close());
-    const page = await context.newPage();
-    const errors = [];
-    page.on('pageerror', e => errors.push(e.message));
+    const { page, context } = await openHttpPage(t, { viewport: { width: 1280, height: 800 } });
     await page.goto(url);
     await page.waitForFunction(() => navigator.serviceWorker.controller !== null
         || navigator.serviceWorker.ready.then(() => false), null, { timeout: 15000 }).catch(() => {});
@@ -592,17 +602,11 @@ test('offline: once visited over http, the app reloads and works without network
     // A bookmarked /index.html also opens offline
     await page.goto(url + 'index.html');
     await page.waitForFunction(() => document.getElementById('preview-title').textContent === 'Hecho sin conexión');
-    assert.deepEqual(errors, []);
 });
 
 test('guides: readable on mobile and lead back to the app', async t => {
     const url = await startServer(t);
-    const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
-    t.after(() => context.close());
-    const page = await context.newPage();
-    const errors = [];
-    page.on('pageerror', e => errors.push(e.message));
-    page.on('response', r => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
+    const { page } = await openHttpPage(t, { viewport: { width: 390, height: 844 } });
 
     await page.goto(url);
     await page.click('a[href="guias/"]');
@@ -621,14 +625,11 @@ test('guides: readable on mobile and lead back to the app', async t => {
     await page.click('.cta a');
     await page.waitForURL(url);
     await page.waitForFunction(() => document.getElementById('preview-fullname').textContent.includes('Alex'));
-    assert.deepEqual(errors, []);
 });
 
 test('English guides lead to the app in English', async t => {
     const url = await startServer(t);
-    const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
-    t.after(() => context.close());
-    const page = await context.newPage();
+    const { page } = await openHttpPage(t, { viewport: { width: 390, height: 844 } });
 
     const slugs = fs.readdirSync(path.join(__dirname, '..', 'en', 'guides'), { withFileTypes: true })
         .filter(d => d.isDirectory()).map(d => d.name);
@@ -690,7 +691,7 @@ test('donate link: hidden without a URL; with one, shown in the footer and sugge
     await page.click('#btn-export-pdf');
     assert.equal(await page.locator('#print-tips-modal.active').count(), 0);
     await page.locator('.toast button.toast-action', { hasText: 'Sí, lo tengo' }).click();
-    await page.waitForTimeout(300);
+    await page.locator('.toast-success', { hasText: 'Suerte con tu candidatura' }).waitFor();
     assert.equal(await page.locator('.toast a.toast-action').count(), 1);
 });
 
@@ -717,7 +718,7 @@ test('accessibility: no interactive content inside <summary> (Chrome Issues pane
     await cdp.send('Audits.enable');
     await page.reload();
     await page.waitForFunction(() => document.getElementById('preview-fullname').textContent.includes('Alex'));
-    await page.waitForTimeout(500);
+    await page.waitForLoadState('networkidle');
     assert.deepEqual(issues, [], 'no Chrome issues');
     assert.equal(await page.locator('summary :is(input, button, select, textarea, a, [tabindex])').count(), 0);
 
@@ -795,10 +796,14 @@ test('Content-Security-Policy from _headers: the whole app and the guides work w
     assert.equal(await page.evaluate(() => window.__beaconLoaded), true, 'analytics beacon allowed by the CSP');
     assert.deepEqual(await page.evaluate(() => window.__cspViolations), [], 'no CSP violations in the app');
 
-    // Guides (with JSON-LD blocks)
-    await page.goto(url + 'guias/cv-ats/');
-    await page.locator('h1').waitFor();
-    assert.deepEqual(await page.evaluate(() => window.__cspViolations), [], 'no CSP violations in the guides');
+    // Guides and hubs in both languages (with JSON-LD blocks)
+    for (const guide of ['guias/', 'guias/cv-ats/', 'en/guides/', 'en/guides/ats-resume/']) {
+        await page.goto(url + guide);
+        await page.locator('h1').waitFor();
+        assert.deepEqual(await page.evaluate(() => window.__cspViolations), [], `no CSP violations in ${guide}`);
+    }
+    const font = await page.request.get(url + 'fonts/files/outfit-latin-400-normal.woff2');
+    assert.match(font.headers()['cache-control'], /immutable/, 'long cache for the fonts');
     assert.deepEqual(consoleErrors, [], 'no console errors');
 });
 
@@ -872,7 +877,6 @@ test('audit fixes: undo survives other toasts, save warnings, imported photos, b
     await page.evaluate(() => { document.getElementById('btn-add-experience').closest('details').open = true; });
     await page.click('#btn-add-experience');
     await page.fill('#experience-list .exp-role', '   ');
-    await page.waitForTimeout(100);
     assert.equal(await page.locator('#preview-experience .cv-item-block').count(), 0);
     assert.equal(await page.locator('#cv-section-experience').evaluate(el => getComputedStyle(el).display), 'none');
 
@@ -931,4 +935,34 @@ test('audit fixes: the skills check ignores a section that is switched off', asy
     await page.fill('#input-softskills-desc', '');
     await page.locator('.section-toggle[data-section="cv-section-skills"]').uncheck();
     await page.waitForFunction(() => /habilidades o herramientas/.test(document.getElementById('completeness-text').textContent));
+});
+
+test('audit fixes: undoing an item removal keeps later edits; odd imports become text', async t => {
+    const { page } = await openApp(t);
+    await page.evaluate(() => { document.getElementById('btn-add-experience').closest('details').open = true; });
+
+    // Remove the first experience, keep typing, then undo: only the item comes back
+    const roles = () => page.locator('#experience-list .exp-role').evaluateAll(els => els.map(el => el.value));
+    const before = await roles();
+    await page.locator('#experience-list .btn-remove-item').first().click();
+    await page.locator('#experience-list .exp-role').first().fill('Editado después');
+    await page.locator('.toast-undo .toast-action').click();
+    assert.deepEqual(await roles(), [before[0], 'Editado después', ...before.slice(2)]);
+    await page.waitForFunction(() => JSON.parse(localStorage.getItem('procvx-state')).experience.length === 3);
+
+    // Imported fields that are not text are not shown as "[object Object]"
+    const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'procvx-')), 'odd.json');
+    fs.writeFileSync(file, JSON.stringify({ fullname: 'Raro', experience: [{ role: { a: 1 }, company: 42, desc: ['x'] }] }));
+    await page.setInputFiles('#input-json-file', file);
+    await page.waitForFunction(() => document.getElementById('input-fullname').value === 'Raro');
+    assert.equal(await page.locator('#experience-list .exp-role').inputValue(), '');
+    assert.equal(await page.locator('#experience-list .exp-company').inputValue(), '42');
+});
+
+test('audit fixes: unreadable saved data is kept aside before the sample replaces it', async t => {
+    const { page } = await openApp(t);
+    await page.evaluate(() => localStorage.setItem('procvx-state', '{roto'));
+    await page.reload();
+    await page.waitForFunction(() => document.getElementById('preview-fullname').textContent.includes('Alex'));
+    assert.equal(await page.evaluate(() => localStorage.getItem('procvx-state-unreadable')), '{roto');
 });

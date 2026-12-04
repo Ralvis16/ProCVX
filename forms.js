@@ -5,8 +5,8 @@
 
     // hooks.onChange(): a field changed or an item was removed / moved (re-render the preview)
     // hooks.onItemsAdded(): new items are in the DOM (render icons and translate their labels)
-    // hooks.beforeItemRemove() / afterItemRemove(value): optional; the value returned by the first
-    // is handed to the second once the item is gone (used to offer "Undo")
+    // hooks.onItemRemoved(restore): optional; restore() puts the removed item back where it was,
+    // with its current values, and leaves every other edit alone (used to offer "Undo")
     function create(hooks) {
         const document = global.document;
         const $ = id => document.getElementById(id);
@@ -60,11 +60,14 @@
             });
 
             item.querySelector('.btn-remove-item')?.addEventListener('click', () => {
-                // Taken before the item leaves, so the removal can be undone
-                const undo = hooks.beforeItemRemove?.();
+                const list = item.parentNode;
+                const next = item.nextSibling;
                 item.remove();
                 hooks.onChange();
-                hooks.afterItemRemove?.(undo);
+                hooks.onItemRemoved?.(() => {
+                    list.insertBefore(item, next && next.parentNode === list ? next : null);
+                    hooks.onChange();
+                });
             });
 
             // Duplicate: a copy right below, with its own ids and the same values
