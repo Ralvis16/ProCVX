@@ -60,15 +60,11 @@
             });
 
             item.querySelector('.btn-remove-item')?.addEventListener('click', () => {
-                if (item.classList.contains('removing')) return;
                 // Taken before the item leaves, so the removal can be undone
                 const undo = hooks.beforeItemRemove?.();
-                item.classList.add('removing');
-                setTimeout(() => {
-                    item.remove();
-                    hooks.onChange();
-                    hooks.afterItemRemove?.(undo);
-                }, 150);
+                item.remove();
+                hooks.onChange();
+                hooks.afterItemRemove?.(undo);
             });
 
             // Duplicate: a copy right below, with its own ids and the same values

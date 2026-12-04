@@ -88,12 +88,13 @@
     });
 
     // Which items of each list are shown: the rest are still being filled in
+    const filled = value => String(value ?? '').trim() !== '';
     const LIST_SECTIONS = Object.freeze([
-        ['experience', 'cv-section-experience', 'preview-experience', i => i.role || i.company],
-        ['projects', 'cv-section-projects', 'preview-projects', i => i.title],
-        ['education', 'cv-section-education', 'preview-education', i => i.degree || i.school],
-        ['volunteer', 'cv-section-volunteer', 'preview-volunteer', i => i.role || i.organization],
-        ['certifications', 'cv-section-certifications', 'preview-certifications', i => i.name]
+        ['experience', 'cv-section-experience', 'preview-experience', i => filled(i.role) || filled(i.company)],
+        ['projects', 'cv-section-projects', 'preview-projects', i => filled(i.title)],
+        ['education', 'cv-section-education', 'preview-education', i => filled(i.degree) || filled(i.school)],
+        ['volunteer', 'cv-section-volunteer', 'preview-volunteer', i => filled(i.role) || filled(i.organization)],
+        ['certifications', 'cv-section-certifications', 'preview-certifications', i => filled(i.name)]
     ]);
 
     const skillNames = state => parseCommaSeparated(state.skills?.[0]?.name);
@@ -239,7 +240,8 @@
             if (enabled('cv-section-experience')) checks.push(['chk_experience', anyItem(state.experience, ['role', 'company'])]);
             if (enabled('cv-section-education')) checks.push(['chk_education', anyItem(state.education, ['degree', 'school'])]);
             if (enabled('cv-section-skills') || enabled('cv-section-softskills')) {
-                checks.push(['chk_skills', skillNames(state).length > 0 || hasRealText(state.softskillsDesc)]);
+                checks.push(['chk_skills', (enabled('cv-section-skills') && skillNames(state).length > 0)
+                    || (enabled('cv-section-softskills') && hasRealText(state.softskillsDesc))]);
             }
             if (enabled('cv-section-languages')) checks.push(['chk_languages', anyItem(state.languages, ['name'])]);
 

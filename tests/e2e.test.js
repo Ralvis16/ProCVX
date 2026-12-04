@@ -856,3 +856,79 @@ test('the caption above the sheet names the template and explains the side colum
     assert.match(caption, /Minimalista/);
     assert.doesNotMatch(caption, /columna lateral/);
 });
+
+test('audit fixes: undo survives other toasts, save warnings, imported photos, blank items, IME Enter', async t => {
+    const { page } = await openApp(t);
+
+    // A toast with a button (not an undo) leaves the pending "Undo" in place
+    await page.click('#btn-more');
+    await page.click('#btn-clear-data');
+    await page.click('#modal-btn-confirm');
+    await page.locator('.toast-undo').waitFor();
+    await page.evaluate(() => window.ProCVXUI.toast('otra cosa', 'info', 5000, { label: 'Sí', onClick() {} }));
+    assert.equal(await page.locator('.toast-undo').count(), 1, 'the undo toast is still there');
+
+    // A whitespace-only experience is not printed
+    await page.evaluate(() => { document.getElementById('btn-add-experience').closest('details').open = true; });
+    await page.click('#btn-add-experience');
+    await page.fill('#experience-list .exp-role', '   ');
+    await page.waitForTimeout(100);
+    assert.equal(await page.locator('#preview-experience .cv-item-block').count(), 0);
+    assert.equal(await page.locator('#cv-section-experience').evaluate(el => getComputedStyle(el).display), 'none');
+
+    // Removing an item takes effect at once (no delay, no leftover class)
+    await page.locator('#experience-list .btn-remove-item').click();
+    assert.equal(await page.locator('#experience-list .dynamic-item').count(), 0);
+
+    // Enter that confirms an IME composition does not add a bullet
+    const desc = page.locator('#input-softskills-desc');
+    await desc.evaluate(el => {
+        el.value = 'abc';
+        el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', isComposing: true, bubbles: true, cancelable: true }));
+    });
+    assert.equal(await desc.inputValue(), 'abc');
+
+    // A failed save warns again after a save that worked
+    const failSaves = on => page.evaluate(fail => {
+        window.__realSetItem = window.__realSetItem || Storage.prototype.setItem;
+        Storage.prototype.setItem = fail ? () => { throw new Error('quota'); } : window.__realSetItem;
+    }, on);
+    const saveWarnings = () => page.locator('.toast-error', { hasText: /No se pudo guardar/ }).count();
+    await page.evaluate(() => { document.getElementById('input-fullname').closest('details').open = true; });
+    await failSaves(true);
+    await page.fill('#input-fullname', 'A');
+    await page.locator('.toast-error').first().waitFor();
+    await page.locator('.toast').evaluateAll(toasts => toasts.forEach(el => el.remove()));
+    await failSaves(false);
+    await page.fill('#input-fullname', 'AB');
+    await page.waitForFunction(() => JSON.parse(localStorage.getItem('procvx-state') || '{}').fullname === 'AB');
+    await failSaves(true);
+    await page.fill('#input-fullname', 'ABC');
+    await page.locator('.toast-error').first().waitFor();
+    assert.equal(await saveWarnings(), 1, 'warned again after a successful save');
+    await failSaves(false);
+
+    // A huge imported photo is dropped; a normal one is kept
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'procvx-'));
+    const importPhoto = async photo => {
+        const file = path.join(dir, `cv-${photo.length}.json`);
+        fs.writeFileSync(file, JSON.stringify({ fullname: 'Foto', photo }));
+        await page.setInputFiles('#input-json-file', file);
+        await page.waitForFunction(() => document.getElementById('input-fullname').value === 'Foto');
+        const stored = await storedState(page);
+        await page.evaluate(() => { document.getElementById('input-fullname').value = ''; });
+        return stored.photo;
+    };
+    const small = 'data:image/png;base64,' + 'A'.repeat(1000);
+    assert.equal(await importPhoto(small), small);
+    assert.ok(!(await importPhoto('data:image/png;base64,' + 'A'.repeat(400000))), 'huge photo dropped');
+});
+
+test('audit fixes: the skills check ignores a section that is switched off', async t => {
+    const { page } = await openApp(t);
+    assert.doesNotMatch(await page.locator('#completeness-text').innerText(), /habilidades/);
+    await page.evaluate(() => { document.getElementById('input-softskills-desc').closest('details').open = true; });
+    await page.fill('#input-softskills-desc', '');
+    await page.locator('.section-toggle[data-section="cv-section-skills"]').uncheck();
+    await page.waitForFunction(() => /habilidades o herramientas/.test(document.getElementById('completeness-text').textContent));
+});

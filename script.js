@@ -501,8 +501,10 @@ document.addEventListener('DOMContentLoaded', () => {
             $(inputId).value = str(titles[section]) || t[key];
         });
 
-        // Only accept embedded images as photo
-        currentPhoto = typeof state.photo === 'string' && /^data:image\//.test(state.photo) ? state.photo : null;
+        // Only accept embedded images as photo, and not huge ones: they would fill the
+        // browser storage and stop saving (uploads are shrunk to 400 px, far below this)
+        currentPhoto = typeof state.photo === 'string' && /^data:image\//.test(state.photo)
+            && state.photo.length <= MAX_PHOTO_CHARS ? state.photo : null;
 
         sections.applyToggleStates(state.toggles && typeof state.toggles === 'object' ? state.toggles : {});
 
@@ -528,8 +530,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const template = templateContainer.querySelector('.dropdown-item.active')?.getAttribute('data-template');
         if (theme) writeStorage(STORAGE_KEYS.theme, theme);
         if (template) writeStorage(STORAGE_KEYS.template, template);
-        if (!ok && !saveFailedNotified) {
-            // Usually a quota error caused by a large photo; warn once per session
+        if (ok) saveFailedNotified = false;
+        else if (!saveFailedNotified) {
+            // Usually a quota error caused by a large photo; warn once until a save works again
             saveFailedNotified = true;
             toast(tr('toast_save_failed'), 'error');
         }
@@ -540,6 +543,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // and offer "Undo" in a toast for a few seconds.
     // ----------------------------------------------------
     const UNDO_TOAST_MS = 12000;
+    const MAX_PHOTO_CHARS = 300000;
 
     function takeSnapshot() {
         return { state: collectState(), order: sections.getOrder() };
@@ -553,6 +557,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function offerUndo(snapshot, message, type = 'info') {
         toast(message, type, UNDO_TOAST_MS, {
+            undo: true,
             label: tr('btn_undo'),
             onClick: () => {
                 restoreSnapshot(snapshot);
@@ -918,7 +923,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Auto-bullet textareas
     // ----------------------------------------------------
     document.addEventListener('keydown', (e) => {
-        if (e.key !== 'Enter' || !e.target?.classList?.contains('bullet-textarea')) return;
+        if (e.key !== 'Enter' || e.isComposing || !e.target?.classList?.contains('bullet-textarea')) return;
         e.preventDefault();
         const textarea = e.target;
         const { selectionStart: start, selectionEnd: end, value } = textarea;

@@ -12,8 +12,9 @@
     // Small non-blocking notification (replaces window.alert).
     // type: 'success' | 'error' | 'info'
     // action (optional): { label, href } renders a link inside the toast;
-    // { label, onClick } renders a button (e.g. "Undo"). Only the newest undo toast is kept:
-    // an older one would restore a state from before later changes.
+    // { label, onClick } renders a button. An action with undo: true marks an "Undo" toast:
+    // only the newest one is kept, because an older one would restore a state from before
+    // later changes. Other toasts never remove it.
     function toast(message, type = 'info', duration = 3500, action = null) {
         const region = global.document.getElementById('toast-region');
         if (!region || !message) return;
@@ -23,7 +24,7 @@
         el.textContent = message;
         // action: one {label, onClick} / {label, href}, or a list of them
         const actions = Array.isArray(action) ? action : action ? [action] : [];
-        if (actions.some(a => a.onClick)) {
+        if (actions.some(a => a.undo)) {
             region.querySelectorAll('.toast-undo').forEach(old => old.remove());
             el.classList.add('toast-undo');
         }
