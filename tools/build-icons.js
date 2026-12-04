@@ -7,10 +7,9 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const SOURCES = ['index.html', ...fs.readdirSync(ROOT).filter(f => f.endsWith('.js'))];
 
-global.window = global;
-global.self = global;
-const lucide = require('./lucide.min.js');
-const version = fs.readFileSync(path.join(__dirname, 'lucide.min.js'), 'utf8').match(/lucide v([\d.]+)/)[1];
+// Lucide is a pinned devDependency (npm install); only the icons used are copied
+const lucide = require('lucide');
+const { version } = require('lucide/package.json');
 
 const toPascal = name => name.replace(/(^|-)([a-z0-9])/g, (_, __, c) => c.toUpperCase());
 const names = new Set();

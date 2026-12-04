@@ -265,6 +265,7 @@ body {
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    white-space: nowrap;
 }
 
 .dropdown-item:hover {
@@ -275,10 +276,6 @@ body {
 .dropdown-item.active {
     background-color: var(--cv-accent);
     color: white;
-}
-
-.dropdown-item {
-    white-space: nowrap;
 }
 
 .dropdown-item:focus-visible {
@@ -989,6 +986,7 @@ body {
     padding: 0.15rem 0.5rem;
     border-radius: 6px;
     font-weight: 600;
+    position: relative; /* anchors the hidden .cv-tag-sep */
 }
 
 /* Languages List */
@@ -1158,6 +1156,16 @@ body {
     transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
+    /* Long dialogs (legal texts): never taller than the screen; the header with the
+       close button stays visible and the body scrolls */
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 2rem);
+}
+
+.modal-box .modal-body {
+    overflow-y: auto;
+    min-height: 0;
 }
 
 .modal-overlay.active .modal-box {
@@ -1169,6 +1177,7 @@ body {
     align-items: center;
     gap: 0.75rem;
     margin-bottom: 1rem;
+    flex-shrink: 0;
 }
 
 .modal-icon-warning {
@@ -1753,23 +1762,6 @@ button.toast-action:focus-visible {
     top: 0;
     right: calc(1rem + 18px + 0.5rem);
     height: 3.5rem;
-}
-
-/* Long dialogs (legal texts): never taller than the screen; the header with the close
-   button stays visible and the body scrolls */
-.modal-box {
-    display: flex;
-    flex-direction: column;
-    max-height: calc(100dvh - 2rem);
-}
-
-.modal-box .modal-body {
-    overflow-y: auto;
-    min-height: 0;
-}
-
-.modal-header {
-    flex-shrink: 0;
 }
 
 /* Frame around the A4 sheet: on narrow screens it takes the scaled size (set in script.js) */
@@ -2683,7 +2675,6 @@ button.toast-action:focus-visible {
 }
 
 /* Separator between tool tags: out of sight and out of the layout, still in the PDF text layer */
-.cv-tag { position: relative; }
 .cv-tag-sep {
     position: absolute;
     right: 0;
