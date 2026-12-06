@@ -8,10 +8,10 @@ GUIDES_EN = [
     {
         'slug': 'resume-no-experience',
         'es': 'cv-sin-experiencia',
-        'published': '2026-11-24',
-        'title': 'How to write a resume with no experience (with examples)',
-        'short': 'Resume with no experience',
-        'description': 'Step-by-step guide to your first resume with no work experience: which sections to include, how to highlight education, projects and volunteering, with real examples.',
+        'published': '2026-12-06',
+        'title': 'How to write a CV or resume with no experience (example)',
+        'short': 'CV with no experience',
+        'description': 'Your first CV or resume with no work experience: which sections to include, how to highlight education, projects and volunteering, and a full example.',
         'lead': 'Having no experience doesn’t mean having nothing to say. A good first resume shows what you can do through what you have already done: school, internships, projects, volunteering or odd jobs.',
         'body': '''
 <nav class="toc" aria-label="Contents">
@@ -22,6 +22,7 @@ GUIDES_EN = [
     <li><a href="#experience">What to list instead of experience</a></li>
     <li><a href="#skills">Skills that can be checked</a></li>
     <li><a href="#mistakes">Common mistakes</a></li>
+    <li><a href="#example">Example: a CV with no work experience</a></li>
   </ol>
 </nav>
 
@@ -72,15 +73,31 @@ GUIDES_EN = [
   <li>Sending the same resume to every job. Adjust the summary and the order of your skills to each one.</li>
   <li>Sending it as a Word file. Export it to PDF so it looks the same on any device.</li>
 </ul>
+
+<h2 id="example">6. Example: a CV with no work experience</h2>
+<p>A recent graduate applying for a junior marketing role. Every line shows a skill with something that can be checked.</p>
+<div class="example">
+  <p><strong>Jordan Ellis</strong> · Junior Marketing Assistant<br>jordan.ellis@email.com · +44 7700 900123 · Manchester</p>
+  <p><strong>Summary</strong><br>Marketing graduate who ran the social media of a student society for two years (from 300 to 2,100 followers). Comfortable with Canva, Google Analytics and Excel. Looking for a first role in a marketing team.</p>
+  <p><strong>Education</strong><br>BA Marketing, University of Manchester (2022–2025). Final project: a launch plan for a local café, rated first class.</p>
+  <p><strong>Projects and volunteering</strong></p>
+  <ul>
+    <li>Social media lead, Hiking Society (2023–2025): planned a weekly post calendar and grew followers sevenfold.</li>
+    <li>Volunteer, city food bank (2024): organised a donation campaign that collected 1.2 tonnes of food.</li>
+  </ul>
+  <p><strong>Skills</strong><br>Canva, Google Analytics, Excel (pivot tables), copywriting, basic HTML.</p>
+  <p><strong>Languages</strong><br>English (native), Spanish (B2).</p>
+</div>
+<p>Notice what is missing: no photo, no “hard-working team player” and no list of school subjects. Each line gives a reason to call.</p>
 ''',
     },
     {
         'slug': 'ats-resume',
         'es': 'cv-ats',
-        'published': '2026-11-24',
-        'title': 'ATS-friendly resume: how to get past the automatic filter',
-        'short': 'ATS-friendly resume',
-        'description': 'What an applicant tracking system (ATS) is, why it can bury your resume before a person reads it, and how to format a resume that these systems read without problems.',
+        'published': '2026-12-06',
+        'title': 'ATS-friendly CV and resume: beat applicant tracking systems',
+        'short': 'ATS-friendly CV',
+        'description': 'What an applicant tracking system (ATS) is, why it can bury your CV or resume before a person reads it, and how to format one these systems read without problems.',
         'lead': 'Many companies use applicant tracking systems (ATS) that read and rank resumes before a person sees them. If the software can’t understand your resume, it can end up at the bottom of the list even if you fit the job.',
         'body': '''
 <nav class="toc" aria-label="Contents">
@@ -93,8 +110,9 @@ GUIDES_EN = [
   </ol>
 </nav>
 
-<h2 id="what">1. What an ATS is</h2>
-<p>An <em>applicant tracking system</em> is the software a company uses to manage its openings: it receives resumes, extracts their text (name, job titles, dates, education, skills) and lets recruiters search and filter candidates. Everyone from large companies to job boards uses them.</p>
+<h2 id="what">1. What an ATS (applicant tracking system) is</h2>
+<p>An <em>applicant tracking system</em> (ATS) is the software a company uses to manage its openings: it receives resumes, extracts their text (name, job titles, dates, education, skills) and lets recruiters search and filter candidates. Everyone from large companies to job boards uses them.</p>
+<p>You may also see it called an “automatic tracking system”, a “resume scanner” or a “CV filter”: it is the same kind of software.</p>
 <p>The key point: an ATS works with the <strong>text</strong> of your resume. Anything it can’t extract as text doesn’t exist for it.</p>
 
 <h2 id="format">2. Formatting that ATS read well</h2>
@@ -202,10 +220,10 @@ GUIDES_EN = [
     {
         'slug': 'resume-summary',
         'es': 'perfil-profesional-cv',
-        'published': '2026-11-24',
-        'title': 'How to write a resume summary (10 examples)',
-        'short': 'Resume summary',
-        'description': 'How to write the professional summary at the top of your resume in three sentences, with a simple formula and 10 examples for different jobs and experience levels.',
+        'published': '2026-12-06',
+        'title': 'How to write a CV or resume summary (10 examples)',
+        'short': 'CV summary',
+        'description': 'How to write the professional summary at the top of your CV or resume in three sentences, with a simple formula and 10 examples for different jobs and levels.',
         'lead': 'The resume summary is the two or three lines under your name. It’s the first thing people read, so it has to answer one question fast: why should I keep reading this resume?',
         'body': '''
 <nav class="toc" aria-label="Contents">
@@ -293,10 +311,10 @@ GUIDES_EN = [
     {
         'slug': 'hospitality-resume',
         'es': 'cv-hosteleria',
-        'published': '2026-11-24',
-        'title': 'Hospitality resume: server, kitchen and front desk',
-        'short': 'Hospitality resume',
-        'description': 'How to write a hospitality resume: what to highlight for server, line cook or front desk jobs, example bullet points for each role and which certifications to include.',
+        'published': '2026-12-06',
+        'title': 'Hospitality CV and resume: server, kitchen and front desk',
+        'short': 'Hospitality CV',
+        'description': 'How to write a hospitality CV or resume: what to highlight for server, line cook or front desk jobs, example bullet points for each role and which certifications to add.',
         'lead': 'Hospitality hires fast and reads fast. Managers want to know in seconds where you’ve worked, how busy it was and whether you can start now. Your resume should make that obvious at a glance.',
         'body': '''
 <nav class="toc" aria-label="Contents">
